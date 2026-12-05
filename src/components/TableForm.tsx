@@ -1,0 +1,455 @@
+"use client";
+
+import { useEffect, useMemo } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
+import LoadingButton from "@/components/LoadingButton";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { CreateTableValues, createTableSchema } from "@/lib/validations";
+import {
+  gameCategories,
+  getGameCategory,
+  getGamesByCategory,
+} from "@/lib/games";
+import {
+  tableDurations,
+  tableLevels,
+  tableStatusLabels,
+  tableStatuses,
+} from "@/lib/table-options";
+
+interface TableFormProps {
+  defaultValues?: Partial<CreateTableValues>;
+  submitLabel: string;
+  onSubmit: (formData: FormData) => Promise<void>;
+  tableId?: string;
+}
+
+const baseDefaultValues: CreateTableValues = {
+  title: "",
+  category: "JDR",
+  game: "",
+  description: "",
+  date: "",
+  duration: 240,
+  location: "",
+  isOnline: false,
+  maxPlayers: 4,
+  level: "Tous niveaux",
+  price: 0,
+  contactUrl: "",
+  status: "open",
+};
+
+export default function TableForm({
+  defaultValues,
+  submitLabel,
+  onSubmit,
+  tableId,
+}: Readonly<TableFormProps>) {
+  const form = useForm<CreateTableValues>({
+    resolver: zodResolver(createTableSchema),
+    defaultValues: {
+      ...baseDefaultValues,
+      ...defaultValues,
+    },
+  });
+
+  const {
+    handleSubmit,
+    watch,
+    control,
+    getValues,
+    setValue,
+    reset,
+    formState: { isSubmitting },
+  } = form;
+
+  useEffect(() => {
+    if (defaultValues) {
+      reset({
+        ...baseDefaultValues,
+        ...defaultValues,
+      });
+    }
+  }, [defaultValues, reset]);
+
+  const category = watch("category");
+
+  useEffect(() => {
+    const currentGame = getValues("game");
+    if (currentGame && getGameCategory(currentGame) !== category) {
+      setValue("game", "");
+    }
+  }, [category, getValues, setValue]);
+
+  const availableGames = useMemo(
+    () => getGamesByCategory(category),
+    [category],
+  );
+
+  async function submit(values: CreateTableValues) {
+    const formData = new FormData();
+
+    if (tableId) {
+      formData.append("_id", tableId);
+    }
+
+    formData.append("title", values.title);
+    formData.append("category", values.category);
+    formData.append("game", values.game);
+    formData.append("description", values.description);
+    formData.append("date", values.date);
+    formData.append("duration", String(values.duration));
+    formData.append("location", values.location);
+    formData.append("isOnline", String(values.isOnline));
+    formData.append("maxPlayers", String(values.maxPlayers));
+    formData.append("level", values.level);
+    formData.append("price", String(values.price));
+    formData.append("contactUrl", values.contactUrl ?? "");
+    formData.append("status", values.status);
+
+    try {
+      await onSubmit(formData);
+    } catch (error) {
+      console.error(error);
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Impossible d'enregistrer la table.",
+      );
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form
+        className="space-y-5"
+        noValidate
+        onSubmit={handleSubmit(submit)}
+      >
+        <FormField
+          control={control}
+          name="title"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Titre de la table</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value ?? ""}
+                  placeholder="Ex. : La crypte du roi déchu"
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <FormField
+            control={control}
+            name="category"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Catégorie</FormLabel>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choisir une catégorie" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {gameCategories.map((gameCategory) => (
+                      <SelectItem key={gameCategory} value={gameCategory}>
+                        {gameCategory}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={control}
+            name="game"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Jeu</FormLabel>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choisir un jeu" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {availableGames.map((game) => (
+                      <SelectItem key={game.name} value={game.name}>
+                        {game.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <div className="grid gap-5 md:grid-cols-2">
+          <FormField
+            control={control}
+            name="date"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Date et heure</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    type="datetime-local"
+                    value={field.value ?? ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={control}
+            name="duration"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Durée</FormLabel>
+                <Select
+                  onValueChange={(value) => field.onChange(Number(value))}
+                  value={String(field.value ?? 240)}
+                >
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choisir une durée" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {tableDurations.map((duration) => (
+                      <SelectItem
+                        key={duration.value}
+                        value={String(duration.value)}
+                      >
+                        {duration.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <FormField
+          control={control}
+          name="location"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Lieu</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value ?? ""}
+                  placeholder="Ex. : Paris, Lyon, chez moi..."
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="isOnline"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-center gap-2 space-y-0">
+              <FormControl>
+                <input
+                  type="checkbox"
+                  checked={Boolean(field.value)}
+                  onChange={(event) => field.onChange(event.target.checked)}
+                  className="h-4 w-4 rounded border-gray-300"
+                />
+              </FormControl>
+              <FormLabel className="!mt-0">Partie en ligne</FormLabel>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <div className="grid gap-5 md:grid-cols-3">
+          <FormField
+            control={control}
+            name="maxPlayers"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Nombre de places</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    type="number"
+                    min={1}
+                    max={50}
+                    value={field.value ?? 4}
+                    onChange={(event) =>
+                      field.onChange(
+                        event.target.value === ""
+                          ? ""
+                          : Number(event.target.value),
+                      )
+                    }
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={control}
+            name="level"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Niveau</FormLabel>
+                <Select onValueChange={field.onChange} value={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Choisir un niveau" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {tableLevels.map((level) => (
+                      <SelectItem key={level} value={level}>
+                        {level}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={control}
+            name="price"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Prix par joueur (€)</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    type="number"
+                    min={0}
+                    value={field.value ?? 0}
+                    onChange={(event) =>
+                      field.onChange(
+                        event.target.value === ""
+                          ? ""
+                          : Number(event.target.value),
+                      )
+                    }
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <FormField
+          control={control}
+          name="description"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Description</FormLabel>
+              <FormControl>
+                <Textarea
+                  {...field}
+                  value={field.value ?? ""}
+                  className="min-h-32 resize-none"
+                  placeholder="Présentez votre table : ambiance, scénario, niveau attendu, matériel fourni..."
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="contactUrl"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Lien de contact (optionnel)</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value ?? ""}
+                  type="url"
+                  placeholder="Discord, groupe privé, formulaire..."
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="status"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Statut</FormLabel>
+              <Select onValueChange={field.onChange} value={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Choisir un statut" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {tableStatuses.map((status) => (
+                    <SelectItem key={status} value={status}>
+                      {tableStatusLabels[status]}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <LoadingButton type="submit" loading={isSubmitting}>
+          {submitLabel}
+        </LoadingButton>
+      </form>
+    </Form>
+  );
+}
