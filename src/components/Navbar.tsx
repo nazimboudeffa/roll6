@@ -48,7 +48,6 @@ export default function Navbar() {
   }, [session]);
 
   const publicNavLinks = [
-    { href: "/tables", label: "Tables" },
     { href: "/about", label: "À propos" },
   ];
 

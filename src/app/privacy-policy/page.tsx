@@ -5,8 +5,7 @@ export default function PrivacyPolicy() {
       <p>Votre vie privée nous tient à cœur.</p>
       <p>
         Nous ne collectons que les informations nécessaires au fonctionnement du
-        site : votre adresse e-mail pour la connexion et les informations de
-        votre profil.
+        site.
       </p>
     </main>
   );
