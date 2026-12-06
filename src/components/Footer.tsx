@@ -9,9 +9,6 @@ export default function Footer() {
             Réservez votre place autour de la table.
           </div>
           <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
-            <Link href="/tables" className="hover:underline">
-              Tables
-            </Link>
             <Link href="/about" className="hover:underline">
               À propos
             </Link>
