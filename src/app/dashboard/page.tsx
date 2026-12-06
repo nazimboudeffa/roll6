@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Button } from "@/components/ui/button";
 import MyTables from "@/components/MyTables";
+import RegisteredTables from "@/components/RegisteredTables";
 
 function Dashboard() {
   const { data: session, status } = useSession();
@@ -42,6 +43,13 @@ function Dashboard() {
       <div className="mb-8 rounded-lg border bg-slate-50 shadow-md">
         <h2 className="mb-3 p-6 pb-0 text-2xl font-semibold">Mes tables</h2>
         <MyTables />
+      </div>
+
+      <div className="mb-8 rounded-lg border bg-slate-50 shadow-md">
+        <h2 className="mb-3 p-6 pb-0 text-2xl font-semibold">
+          Mes inscriptions
+        </h2>
+        <RegisteredTables />
       </div>
     </div>
   );
