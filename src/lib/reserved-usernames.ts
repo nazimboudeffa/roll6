@@ -1,5 +1,6 @@
 export const RESERVED_USERNAMES = [
   "root",
+  "admin",
   "administrateur",
   "administrator",
   "administration",
