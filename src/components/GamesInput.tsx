@@ -18,9 +18,15 @@ export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput
   const [hasFocus, setHasFocus] = useState(false);
   const [selectedGames, setSelectedGames] = useState<string[]>([]);
 
+  // Depend on the content rather than the array reference: parents may pass a
+  // new array on every render (e.g. `favoriteGames ?? []`), which would reset
+  // the selection right after the user picks a game.
+  const knownGamesKey = knownGames.join("\u0000");
+
   useEffect(() => {
     setSelectedGames(knownGames ?? []);
-  }, [knownGames]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [knownGamesKey]);
 
   const results = useMemo(() => {
     if (!searchInput.trim()) return [];
