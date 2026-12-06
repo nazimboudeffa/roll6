@@ -32,6 +32,7 @@ import type Profile from "@/lib/types/profile";
 import GamesInput from "@/components/GamesInput";
 import { randomImages } from "@/lib/avatars";
 import { tableLevels } from "@/lib/table-options";
+import { isUsernameReserved } from "@/lib/reserved-usernames";
 
 const defaultProfileValues: ProfileValues = {
   username: "",
@@ -105,6 +106,10 @@ export default function ProfileForm() {
     username: string,
     userId: string | undefined,
   ) => {
+    if (isUsernameReserved(username)) {
+      return false;
+    }
+
     const response = await fetch("/api/dashboard/check-username", {
       method: "POST",
       headers: {
@@ -117,6 +122,11 @@ export default function ProfileForm() {
   };
 
   async function onSubmit(values: ProfileValues) {
+    if (isUsernameReserved(values.username)) {
+      setUsernameError("Ce pseudo est réservé et ne peut pas être utilisé");
+      return;
+    }
+
     const isAvailable = await checkUsernameAvailability(
       values.username,
       session?.user?.id,
