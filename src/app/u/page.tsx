@@ -59,33 +59,35 @@ export default function ProfilesListPage() {
             key={profile._id ?? profile.username}
             href={`/u/${profile.username}`}
           >
-            <section className="mx-auto grid max-w-[400px] gap-6 md:max-w-[500px]">
-              <div className="rounded-2xl border p-8 text-center shadow-lg transition-shadow hover:shadow-xl">
-                <Image
-                  src={getAvatarSource(profile?.image ?? null)}
-                  alt={`${profile?.name}'s avatar`}
-                  width={100}
-                  height={100}
-                  className="mx-auto mb-4 h-24 w-24 rounded-full object-cover"
-                />
-                <h1 className="text-xl font-semibold text-slate-800">
-                  {truncateText(profile?.name, 20)}
-                </h1>
-                <h2 className="mb-2 font-semibold text-slate-500">
-                  {profile?.experience ?? "Débutant"}
-                </h2>
-                <p className="inline-block">
-                  {profile?.favoriteGames?.map((game: string) => (
-                    <span
-                      key={game}
-                      className="mr-1 rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground transition hover:bg-muted/80"
-                    >
-                      {game}
-                    </span>
-                  ))}
-                </p>
+            <div className="h-full rounded-2xl border p-8 text-center shadow-lg transition-shadow hover:shadow-xl">
+              <Image
+                src={getAvatarSource(profile?.image ?? null)}
+                alt={`${profile?.name}'s avatar`}
+                width={100}
+                height={100}
+                className="mx-auto mb-4 h-24 w-24 rounded-full object-cover"
+              />
+              <h1 className="text-xl font-semibold text-slate-800">
+                {truncateText(profile?.name, 20)}
+              </h1>
+              <h2 className="mb-4 font-semibold text-slate-500">
+                {profile?.experience ?? "Débutant"}
+              </h2>
+              <div className="flex flex-col gap-1">
+                {profile?.favoriteGames && profile.favoriteGames.length > 0 && (
+                  <>
+                    {profile.favoriteGames.map((game: string) => (
+                      <span
+                        key={game}
+                        className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground transition hover:bg-muted/80"
+                      >
+                        {game}
+                      </span>
+                    ))}
+                  </>
+                )}
               </div>
-            </section>
+            </div>
           </Link>
         ))}
       </div>
