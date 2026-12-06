@@ -14,6 +14,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import CityInput from "@/components/CityInput";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Select,
@@ -273,10 +274,10 @@ export default function TableForm({
             <FormItem>
               <FormLabel>Lieu</FormLabel>
               <FormControl>
-                <Input
+                <CityInput
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Ex. : Paris, Lyon, chez moi..."
+                  placeholder="Ex. : Paris, Lyon..."
                 />
               </FormControl>
               <FormMessage />
