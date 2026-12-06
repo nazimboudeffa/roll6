@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Script from "next/script";
 import "./globals.css";
 
 import { AuthProvider } from "@/components/providers";
@@ -73,6 +74,11 @@ export default function RootLayout({
               fontFamily: "var(--font-geist-sans)",
             },
           }}
+        />
+        <Script
+          defer
+          data-domain="roll6.net"
+          src="https://plausible.codewithadu.de/js/script.js"
         />
       </body>
     </html>
