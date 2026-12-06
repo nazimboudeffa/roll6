@@ -28,10 +28,10 @@ function Hero() {
               Trouver une table
             </Link>
             <Link
-              href="/tables/new"
+              href="/u"
               className={`${buttonVariants({ variant: "outline" })}`}
             >
-              Proposer une table
+              Trouver des joueurs
             </Link>
           </div>
         </div>
