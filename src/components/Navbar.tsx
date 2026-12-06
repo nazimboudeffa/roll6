@@ -163,12 +163,6 @@ export default function Navbar() {
                 >
                   Profil
                 </DropdownMenuItem>
-                <DropdownMenuItem
-                  className="cursor-pointer"
-                  onClick={() => router.push("/tables/new")}
-                >
-                  Proposer une table
-                </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem
