@@ -6,7 +6,7 @@ export default function Docs() {
     <main className="m-auto my-10 max-w-5xl space-y-5 px-3 text-center">
       <h1 className="font-bold">Documentation</h1>
       <p>
-        Table & Dés est une plateforme de mise en relation entre meneurs de jeu
+        Roll6 est une plateforme de mise en relation entre meneurs de jeu
         et joueurs.
       </p>
       <p>
@@ -29,13 +29,13 @@ export default function Docs() {
         </Link>
       </p>
       <p>
-        Table & Dés est un projet libre et open-source. Il n&apos;est affilié à
+        Roll6 est un projet libre et open-source. Il n&apos;est affilié à
         aucune entreprise ni organisation.
       </p>
       <p>
         Si vous trouvez un bug, ouvrez une issue sur{" "}
         <Link
-          href="https://github.com/rapidosaas"
+          href="https://github.com/nazimboudeffa/roll6"
           className="text-blue-500 hover:underline"
         >
           GitHub

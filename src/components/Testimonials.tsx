@@ -15,7 +15,7 @@ const testimonials = [
   },
   {
     quote:
-      "Notre groupe cherchait des joueurs pour une campagne de jeu de société. On a rempli la table en une soirée grâce à Table & Dés.",
+      "Notre groupe cherchait des joueurs pour une campagne de jeu de société. On a rempli la table en une soirée grâce à Roll6.",
     name: "Léa M.",
     role: "Organisatrice de soirées jeux",
   },
@@ -27,7 +27,7 @@ export default function Testimonials() {
       <div className="mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-            Ils jouent déjà avec Table & Dés
+            Ils jouent déjà avec Roll6
           </h2>
           <p className="mt-4 text-lg leading-8 text-gray-600">
             Découvrez ce que les joueurs et les meneurs de jeu pensent de leur

@@ -75,9 +75,8 @@ export default function Navbar() {
   const Brand = (
     <Link href="/">
       <h1 className="flex items-center text-2xl font-bold">
-        <span className="text-blue-300">Table</span>
-        <span className="mx-1 text-gray-400">&</span>
-        <span className="text-blue-600">Dés</span>
+        <span className="text-blue-300">Roll</span>
+        <span className="text-blue-600">6</span>
       </h1>
     </Link>
   );

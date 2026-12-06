@@ -6,16 +6,16 @@ export default function About() {
   return (
     <main className="m-auto my-10 max-w-5xl space-y-8 px-3 text-center">
       <h1 className="text-4xl font-bold flex items-center justify-center">
-        <Users className="w-10 h-10 mr-3 text-blue-500" /> À propos de Table & Dés
+        <Users className="w-10 h-10 mr-3 text-blue-500" /> À propos de Roll6
       </h1>
 
       <section>
         <h2 className="text-2xl font-semibold mb-4 flex items-center justify-center">
           <Dices className="w-6 h-6 mr-2 text-gray-700" /> Qu&apos;est-ce que
-          Table & Dés ?
+          Roll6 ?
         </h2>
         <p className="mb-2">
-          Table & Dés est une plateforme de mise en relation entre meneurs de
+          Roll6 est une plateforme de mise en relation entre meneurs de
           jeu et joueurs. Vous pouvez{" "}
           <Link href="/tables" className="text-blue-500 hover:underline">
             trouver une table
@@ -28,7 +28,7 @@ export default function About() {
         </p>
         <p>
           Que vous soyez amateur de jeu de rôle ou de jeu de société, tout le
-          monde peut proposer une table. Table & Dés est un projet libre et
+          monde peut proposer une table. Roll6 est un projet libre et
           open-source, sans affiliation avec un éditeur ou une organisation.
         </p>
       </section>
@@ -70,26 +70,16 @@ export default function About() {
         <p>
           Si vous trouvez un bug, ouvrez une issue sur{" "}
           <Link
-            href="https://github.com/rapidosaas"
+            href="https://github.com/nazimboudeffa/roll6"
             className="text-blue-500 hover:underline ml-1"
           >
             GitHub
           </Link>
           .
         </p>
-        <p>
-          Pour toute question ou suggestion, contactez-nous sur{" "}
-          <Link
-            href="https://www.facebook.com/CodeurGrosArgent"
-            className="text-blue-500 hover:underline ml-1"
-          >
-            Facebook
-          </Link>
-          .
-        </p>
       </section>
 
-      <p className="mt-6">Merci d&apos;utiliser Table & Dés !</p>
+      <p className="mt-6">Merci d&apos;utiliser Roll6 !</p>
     </main>
   );
 }

@@ -23,7 +23,7 @@ function Hero() {
             de rôle ou de société
           </h1>
           <p className="mt-8 text-pretty text-lg font-medium text-gray-700 sm:text-xl/8">
-            Table & Dés met en relation les meneurs de jeu et les joueurs. Que
+            Roll6 met en relation les meneurs de jeu et les joueurs. Que
             vous soyez MJ confirmé ou simple curieux, proposez une partie,
             choisissez un jeu et une date, et laissez les autres réserver leur
             place.

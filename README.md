@@ -1,4 +1,4 @@
-# Table & Dés - Plateforme de tables de jeu
+# Roll6 - Plateforme de tables de jeu
 
 Plateforme de mise en relation entre meneurs de jeu et joueurs, développée avec **Next.js 15** et **MongoDB**.
 
@@ -27,8 +27,8 @@ Chaque utilisateur peut proposer une table de **jeu de rôle** ou de **jeu de so
 1. Clonez le dépôt :
 
    ```bash
-   git clone https://github.com/rapidosaas/job-board-nextjs.git
-   cd job-board-nextjs
+   git clone https://github.com/nazimboudeffa/roll6.git
+   cd roll6
    ```
 
 2. Installez les dépendances :

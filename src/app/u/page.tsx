@@ -45,7 +45,7 @@ export default function ProfilesListPage() {
       <div className="mb-8 space-y-3 text-center">
         <h1 className="text-3xl font-bold">La communauté</h1>
         <p className="text-muted-foreground">
-          Découvrez les joueurs et les meneurs de jeu inscrits sur Table & Dés.
+          Découvrez les joueurs et les meneurs de jeu inscrits sur Roll6.
         </p>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">

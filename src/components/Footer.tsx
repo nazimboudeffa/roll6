@@ -26,7 +26,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Table & Dés. Tous droits réservés.
+          © {new Date().getFullYear()} Roll6. Tous droits réservés.
         </div>
       </div>
     </footer>

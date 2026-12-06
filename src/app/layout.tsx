@@ -23,22 +23,22 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://tableetdes.fr"),
-  title: "Table & Dés — Tables de JDR et jeux de société",
+  metadataBase: new URL("https://roll6.net"),
+  title: "Roll6 — Tables de JDR et jeux de société",
   description:
-    "Table & Dés vous permet de proposer des tables de jeu de rôle ou de jeux de société, de choisir un jeu et une date, et de réserver votre place auprès du meneur de jeu.",
+    "Roll6 vous permet de proposer des tables de jeu de rôle ou de jeux de société, de choisir un jeu et une date, et de réserver votre place auprès du meneur de jeu.",
   openGraph: {
-    title: "Table & Dés",
+    title: "Roll6",
     description:
       "Trouvez votre prochaine table de jeu de rôle ou de jeu de société.",
-    url: "https://tableetdes.fr",
-    siteName: "Table & Dés",
+    url: "https://roll6.net",
+    siteName: "Roll6",
     images: [
       {
         url: "/jannis-brandt-4mHaSX8zvJI-unsplash.jpg",
         width: 1200,
         height: 630,
-        alt: "Table & Dés",
+        alt: "Roll6",
       },
     ],
     locale: "fr_FR",
