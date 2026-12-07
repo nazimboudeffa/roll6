@@ -1,6 +1,6 @@
 # Roll6 - Plateforme de tables de jeu
 
-Plateforme de mise en relation entre meneurs de jeu et joueurs, développée avec **Next.js 15** et **MongoDB**.
+Plateforme de mise en relation entre meneurs de jeu et joueurs, développée avec **Next.js 16** et **MongoDB**.
 
 Chaque utilisateur peut proposer une table de **jeu de rôle** ou de **jeu de société** : il choisit un jeu dans le catalogue, indique une date, un lieu, une durée et un nombre de places. Les autres joueurs consultent les tables, réservent leur place et peuvent se désinscrire à tout moment.
 
@@ -14,12 +14,25 @@ Chaque utilisateur peut proposer une table de **jeu de rôle** ou de **jeu de so
 - Connexion par lien magique envoyé par e-mail
 - Interface entièrement en français
 
+## 📚 Documentation
+
+La documentation technique et produit est disponible dans le dossier [`doc/`](./doc/README.md) :
+
+- [Architecture](./doc/architecture.md) — stack, organisation du code, flux et décisions techniques
+- [Modèle de données](./doc/data-model.md) — collections MongoDB, schémas et index
+- [API](./doc/api.md) — routes HTTP et Server Actions
+- [Design](./doc/design.md) — design system, composants et parcours utilisateur
+- [Sécurité & vie privée](./doc/security.md) — authentification, risques et RGPD
+- [Développement](./doc/development.md) — installation, conventions, recettes et déploiement
+- [Feuille de route](./doc/roadmap.md) — versions à venir et priorités
+- [Changelog](./CHANGELOG.md) — historique des versions et des changements
+
 ## 🛠️ Installation
 
 ### Prérequis
 
-- Node.js >= 18
-- Next.js >= 15
+- Node.js >= 20.9 (imposé par Next.js 16)
+- Next.js >= 16
 - MongoDB en local ou via un service cloud comme Atlas
 
 ### Étapes
