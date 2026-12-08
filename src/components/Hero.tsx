@@ -31,7 +31,7 @@ function Hero() {
               href="/u"
               className={`${buttonVariants({ variant: "outline" })}`}
             >
-              Trouver des joueurs
+              Communauté
             </Link>
           </div>
         </div>
