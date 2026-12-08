@@ -53,7 +53,7 @@ export default function Navbar() {
 
   const authenticatedNavLinks = [
     { href: "/tables", label: "Tables" },
-    { href: "/u", label: "Joueurs" },
+    { href: "/u", label: "Communauté" },
   ];
 
   const renderNavLinks = (
