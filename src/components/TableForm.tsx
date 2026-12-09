@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -156,7 +156,7 @@ export default function TableForm({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Ex. : La crypte du roi déchu"
+                  placeholder="Ex. : La crypte du roi dÃ©chu"
                 />
               </FormControl>
               <FormMessage />
@@ -170,11 +170,11 @@ export default function TableForm({
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Catégorie</FormLabel>
+                <FormLabel>CatÃ©gorie</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Choisir une catégorie" />
+                      <SelectValue placeholder="Choisir une catÃ©gorie" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -240,14 +240,14 @@ export default function TableForm({
             name="duration"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Durée</FormLabel>
+                <FormLabel>DurÃ©e</FormLabel>
                 <Select
                   onValueChange={(value) => field.onChange(Number(value))}
                   value={String(field.value ?? 240)}
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Choisir une durée" />
+                      <SelectValue placeholder="Choisir une durÃ©e" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -277,7 +277,7 @@ export default function TableForm({
                 <CityInput
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Ex. : Paris, Lyon..."
+                  placeholder="Commencez à taper une ville..."
                 />
               </FormControl>
               <FormMessage />
@@ -362,7 +362,7 @@ export default function TableForm({
             name="price"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Prix par joueur (€)</FormLabel>
+                <FormLabel>Prix par joueur (â‚¬)</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -395,7 +395,7 @@ export default function TableForm({
                   {...field}
                   value={field.value ?? ""}
                   className="min-h-32 resize-none"
-                  placeholder="Présentez votre table : ambiance, scénario, niveau attendu, matériel fourni..."
+                  placeholder="PrÃ©sentez votre table : ambiance, scÃ©nario, niveau attendu, matÃ©riel fourni..."
                 />
               </FormControl>
               <FormMessage />
@@ -414,7 +414,7 @@ export default function TableForm({
                   {...field}
                   value={field.value ?? ""}
                   type="url"
-                  placeholder="Discord, groupe privé, formulaire..."
+                  placeholder="Discord, groupe privÃ©, formulaire..."
                 />
               </FormControl>
               <FormMessage />
@@ -454,3 +454,4 @@ export default function TableForm({
     </Form>
   );
 }
+

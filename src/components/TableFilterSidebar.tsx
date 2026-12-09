@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -12,6 +12,7 @@ import {
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Label } from "./ui/label";
+import CityInput from "@/components/CityInput";
 import {
   Select,
   SelectContent,
@@ -100,7 +101,7 @@ export default function TableFilterSidebar({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="category">Catégorie</Label>
+            <Label htmlFor="category">CatÃ©gorie</Label>
             <Select
               value={category || "Toutes"}
               onValueChange={onCategoryChange}
@@ -141,12 +142,12 @@ export default function TableFilterSidebar({
 
           <div className="flex flex-col gap-2">
             <Label htmlFor="location">Lieu</Label>
-            <Input
+            <CityInput
               id="location"
               name="location"
-              placeholder="Ville, région..."
+              placeholder="Commencez Ã  taper une ville..."
               value={location}
-              onChange={(event) => setLocation(event.target.value)}
+              onChange={setLocation}
             />
           </div>
 
@@ -159,10 +160,11 @@ export default function TableFilterSidebar({
             className="w-full"
             onClick={resetFilters}
           >
-            Réinitialiser
+            RÃ©initialiser
           </Button>
         </div>
       </form>
     </aside>
   );
 }
+

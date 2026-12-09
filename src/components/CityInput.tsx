@@ -1,7 +1,6 @@
-"use client";
+﻿"use client";
 
-import { forwardRef, useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 import { Input } from "./ui/input";
 
 interface CityInputProps
@@ -13,128 +12,192 @@ interface CityInputProps
   onChange: (value: string) => void;
 }
 
-const MAX_RESULTS = 8;
+const CityInput = forwardRef<HTMLInputElement, CityInputProps>(
+  function CityInput(
+    { value, onChange, onFocus, onBlur, placeholder = "Rechercher une ville...", ...props },
+    ref,
+  ) {
+    const [suggestions, setSuggestions] = useState<string[]>([]);
+    const [isOpen, setIsOpen] = useState(false);
+    const [isSearching, setIsSearching] = useState(false);
+    const [activeIndex, setActiveIndex] = useState(-1);
+    const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const blurTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+    const abortRef = useRef<AbortController | null>(null);
 
-export default forwardRef<HTMLInputElement, CityInputProps>(function CityInput(
-  {
-    value,
-    onChange,
-    onFocus,
-    onBlur,
-    placeholder = "Rechercher une ville...",
-    ...props
-  },
-  ref,
-) {
-  const [cityNames, setCityNames] = useState<string[]>([]);
-  const [query, setQuery] = useState("");
-  const [hasFocus, setHasFocus] = useState(false);
-  const hasRequestedCities = useRef(false);
+    useEffect(() => {
+      return () => {
+        if (debounceRef.current) clearTimeout(debounceRef.current);
+        if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
+        abortRef.current?.abort();
+      };
+    }, []);
 
-  function loadCities() {
-    if (hasRequestedCities.current) return;
-
-    hasRequestedCities.current = true;
-    import("@/lib/cities").then(({ cityNames }) => setCityNames(cityNames));
-  }
-
-  const results = useMemo(() => {
-    const search = query.trim().toLowerCase();
-    if (search.length < 2) return [];
-
-    const matches: { city: string; score: number }[] = [];
-
-    for (const city of cityNames) {
-      const normalized = city.toLowerCase();
-      const score =
-        normalized === search
-          ? 0
-          : normalized.startsWith(search)
-            ? 1
-            : normalized.includes(search)
-              ? 2
-              : -1;
-
-      if (score !== -1) matches.push({ city, score });
+    function clearBlurTimeout() {
+      if (blurTimeoutRef.current) {
+        clearTimeout(blurTimeoutRef.current);
+        blurTimeoutRef.current = null;
+      }
     }
 
-    return matches
-      .sort(
-        (a, b) =>
-          a.score - b.score ||
-          a.city.length - b.city.length ||
-          a.city.localeCompare(b.city, "fr"),
-      )
-      .slice(0, MAX_RESULTS)
-      .map(({ city }) => city);
-  }, [cityNames, query]);
+    function searchCities(query: string) {
+      if (debounceRef.current) clearTimeout(debounceRef.current);
+      abortRef.current?.abort();
+      setActiveIndex(-1);
 
-  function selectCity(city: string) {
-    onChange(city);
-    setQuery("");
-    setHasFocus(false);
-  }
+      const trimmed = query.trim();
+      if (trimmed.length < 2) {
+        setSuggestions([]);
+        setIsSearching(false);
+        return;
+      }
 
-  return (
-    <div className="relative">
-      <Input
-        {...props}
-        ref={ref}
-        value={query}
-        placeholder={placeholder}
-        autoComplete="off"
-        aria-autocomplete="list"
-        onChange={(event) => {
-          setQuery(event.target.value);
-          setHasFocus(true);
-          loadCities();
-        }}
-        onFocus={(event) => {
-          setHasFocus(true);
-          loadCities();
-          onFocus?.(event);
-        }}
-        onClick={() => {
-          setHasFocus(true);
-          loadCities();
-        }}
-        onBlur={(event) => {
-          setHasFocus(false);
-          onBlur?.(event);
-        }}
-      />
-      {hasFocus && query.trim().length >= 2 && (
-        <div className="absolute z-20 w-full divide-y rounded-b-lg border-x border-b bg-background shadow-xl">
-          {!results.length && <p className="p-3">Aucune ville trouvée.</p>}
-          {results.map((city) => (
-            <button
-              key={city}
-              type="button"
-              className="block w-full p-2 text-start"
-              onMouseDown={(event) => {
-                event.preventDefault();
-                selectCity(city);
-              }}
-            >
-              {city}
-            </button>
-          ))}
-        </div>
-      )}
-      {value && (
-        <div className="mt-2 flex flex-wrap gap-2">
-          <div className="flex items-center gap-1 rounded bg-gray-200 p-1">
-            <span>{value}</span>
-            <button
-              type="button"
-              aria-label={`Retirer ${value}`}
-              onClick={() => onChange("")}
-            >
-              <X size={16} />
-            </button>
+      setIsSearching(true);
+
+      debounceRef.current = setTimeout(() => {
+        const controller = new AbortController();
+        abortRef.current = controller;
+
+        const loadCities = async () => {
+          try {
+            const response = await fetch(
+              `/api/cities?q=${encodeURIComponent(trimmed)}`,
+              { signal: controller.signal },
+            );
+
+            if (!response.ok) {
+              throw new Error("Unable to load cities");
+            }
+
+            const data: { cities?: string[] } = await response.json();
+            if (!controller.signal.aborted) {
+              setSuggestions(data.cities ?? []);
+            }
+          } catch {
+            if (!controller.signal.aborted) {
+              setSuggestions([]);
+            }
+          } finally {
+            if (!controller.signal.aborted) {
+              setIsSearching(false);
+            }
+          }
+        };
+
+        void loadCities();
+      }, 200);
+    }
+
+    function handleChange(event: React.ChangeEvent<HTMLInputElement>) {
+      const next = event.target.value;
+      onChange(next);
+      setIsOpen(true);
+      searchCities(next);
+    }
+
+    function selectCity(city: string) {
+      onChange(city);
+      setSuggestions([]);
+      setActiveIndex(-1);
+      setIsOpen(false);
+    }
+
+    const trimmedValue = value.trim();
+    const showDropdown =
+      isOpen &&
+      trimmedValue.length >= 2 &&
+      (suggestions.length > 0 || !isSearching);
+
+    return (
+      <div className="relative">
+        <Input
+          {...props}
+          ref={ref}
+          value={value}
+          placeholder={placeholder}
+          autoComplete="off"
+          aria-autocomplete="list"
+          onChange={handleChange}
+          onFocus={(event) => {
+            clearBlurTimeout();
+            setIsOpen(true);
+            if (value.trim().length >= 2) {
+              searchCities(value);
+            }
+            onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            clearBlurTimeout();
+            blurTimeoutRef.current = setTimeout(() => setIsOpen(false), 150);
+            onBlur?.(event);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setIsOpen(false);
+              return;
+            }
+
+            if (!showDropdown) return;
+
+            if (event.key === "ArrowDown") {
+              event.preventDefault();
+              setActiveIndex((index) =>
+                suggestions.length === 0 ? -1 : (index + 1) % suggestions.length,
+              );
+            } else if (event.key === "ArrowUp") {
+              event.preventDefault();
+              setActiveIndex((index) =>
+                suggestions.length === 0
+                  ? -1
+                  : (index - 1 + suggestions.length) % suggestions.length,
+              );
+            } else if (
+              event.key === "Enter" &&
+              activeIndex >= 0 &&
+              activeIndex < suggestions.length
+            ) {
+              event.preventDefault();
+              selectCity(suggestions[activeIndex]);
+            }
+          }}
+        />
+
+        {showDropdown && (
+          <div
+            role="listbox"
+            className="absolute z-30 mt-1 max-h-64 w-full overflow-auto rounded-md border bg-popover p-1 text-popover-foreground shadow-md"
+          >
+            {suggestions.length === 0 ? (
+              <p className="px-3 py-2 text-sm text-muted-foreground">
+                Aucune ville trouvée.
+              </p>
+            ) : (
+              suggestions.map((city, index) => (
+                <button
+                  key={`${city}-${index}`}
+                  type="button"
+                  role="option"
+                  aria-selected={index === activeIndex}
+                  className={
+                    index === activeIndex
+                      ? "block w-full rounded-sm bg-accent px-3 py-2 text-start text-sm text-accent-foreground"
+                      : "block w-full rounded-sm px-3 py-2 text-start text-sm hover:bg-accent hover:text-accent-foreground"
+                  }
+                  onMouseDown={(event) => {
+                    event.preventDefault();
+                    selectCity(city);
+                  }}
+                  onMouseEnter={() => setActiveIndex(index)}
+                >
+                  {city}
+                </button>
+              ))
+            )}
           </div>
-        </div>
-      )}
-    </div>
-  );
-});
+        )}
+      </div>
+    );
+  },
+);
+
+export default CityInput;
