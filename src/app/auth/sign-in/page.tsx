@@ -4,6 +4,17 @@ import Link from "next/link";
 import { redirect, useSearchParams } from "next/navigation";
 import { useSession } from "next-auth/react";
 
+const authErrorMessages: Record<string, string> = {
+  OAuthAccountNotLinked:
+    "Cet e-mail est déjà associé à un autre mode de connexion. Connectez-vous d'abord avec votre méthode habituelle (lien e-mail), puis réessayez Google.",
+  OAuthCallbackError: "La connexion avec Google a échoué. Réessayez.",
+  OAuthSignin: "Impossible de démarrer la connexion avec Google.",
+  AccessDenied: "Accès refusé.",
+  Configuration:
+    "Erreur de configuration côté serveur. Vérifiez les clés Google et NEXTAUTH_URL.",
+  Default: "Impossible de vous connecter. Réessayez.",
+};
+
 export default function SignIn() {
   const { data: session } = useSession();
   const searchParams = useSearchParams();
@@ -12,6 +23,10 @@ export default function SignIn() {
     requestedCallbackUrl && requestedCallbackUrl.startsWith("/")
       ? requestedCallbackUrl
       : undefined;
+  const errorCode = searchParams.get("error");
+  const errorMessage = errorCode
+    ? (authErrorMessages[errorCode] ?? authErrorMessages.Default)
+    : null;
 
   if (session) {
     redirect(callbackUrl ?? "/dashboard");
@@ -36,6 +51,11 @@ export default function SignIn() {
             .
           </p>
         </div>
+        {errorMessage && (
+          <p className="mx-auto max-w-[400px] rounded-md border border-red-200 bg-red-50 px-3 py-2 text-center text-sm text-red-700">
+            {errorMessage}
+          </p>
+        )}
         <UserAuthFormSignIn callbackUrl={callbackUrl} />
       </div>
     </div>
