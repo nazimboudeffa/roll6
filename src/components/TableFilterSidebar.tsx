@@ -101,7 +101,7 @@ export default function TableFilterSidebar({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="category">CatÃ©gorie</Label>
+            <Label htmlFor="category">Catégorie</Label>
             <Select
               value={category || "Toutes"}
               onValueChange={onCategoryChange}

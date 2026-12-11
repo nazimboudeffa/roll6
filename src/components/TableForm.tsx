@@ -170,11 +170,11 @@ export default function TableForm({
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>CatÃ©gorie</FormLabel>
+                <FormLabel>Catégorie</FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Choisir une catÃ©gorie" />
+                      <SelectValue placeholder="Choisir une catégorie" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
