@@ -145,7 +145,7 @@ export default function TableFilterSidebar({
             <CityInput
               id="location"
               name="location"
-              placeholder="Commencez Ã  taper une ville..."
+              placeholder="Commencez à taper une ville..."
               value={location}
               onChange={setLocation}
             />
@@ -160,7 +160,7 @@ export default function TableFilterSidebar({
             className="w-full"
             onClick={resetFilters}
           >
-            RÃ©initialiser
+            Réinitialiser
           </Button>
         </div>
       </form>
