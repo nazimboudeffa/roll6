@@ -65,7 +65,7 @@ const gameTableSchema = new Schema(
     },
     duration: {
       type: Number,
-      default: 240,
+      default: 4,
     },
     location: {
       type: String,

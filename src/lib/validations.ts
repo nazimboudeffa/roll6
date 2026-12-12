@@ -25,8 +25,12 @@ export const createTableSchema = z.object({
     .min(10, "Décrivez votre table en au moins 10 caractères")
     .max(2000, "La description ne peut pas dépasser 2000 caractères"),
   date: z.string().min(1, "Choisissez une date et une heure"),
-  duration: numberFromForm(240).pipe(
-    z.number().int().min(30, "La durée doit être d'au moins 30 minutes").max(1440),
+  duration: numberFromForm(4).pipe(
+    z
+      .number()
+      .int()
+      .min(1, "La durée doit être d'au moins 1 heure")
+      .max(24, "La durée ne peut pas dépasser 24 heures"),
   ),
   location: requiredString.max(150, "Le lieu est trop long"),
   isOnline: z

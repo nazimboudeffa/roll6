@@ -64,12 +64,9 @@ export function toDateTimeLocal(date: string | Date | undefined) {
   )}T${pad(parsed.getHours())}:${pad(parsed.getMinutes())}`;
 }
 
-export function formatDuration(minutes: number | undefined) {
-  if (!minutes) return "";
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-
-  if (hours === 0) return `${minutes} min`;
-  if (rest === 0) return `${hours} h`;
-  return `${hours} h ${rest} min`;
+export function formatDuration(hours: number | undefined) {
+  if (!hours) return "";
+  // Compat: anciennes tables stockées en minutes.
+  const normalizedHours = hours > 24 ? Math.round(hours / 60) : hours;
+  return `${normalizedHours} h`;
 }

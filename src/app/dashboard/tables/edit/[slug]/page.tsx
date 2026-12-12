@@ -58,7 +58,12 @@ export default function EditTablePage() {
           game: data.table.game,
           description: data.table.description,
           date: toDateTimeLocal(data.table.date),
-          duration: data.table.duration ?? 240,
+          duration:
+            typeof data.table.duration === "number"
+              ? data.table.duration > 24
+                ? Math.max(1, Math.round(data.table.duration / 60))
+                : data.table.duration
+              : 4,
           location: data.table.location,
           isOnline: Boolean(data.table.isOnline),
           isPrivate: Boolean(data.table.isPrivate),

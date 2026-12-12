@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import LoadingButton from "@/components/LoadingButton";
+import { Button } from "@/components/ui/button";
 import {
   Form,
   FormControl,
@@ -30,7 +31,6 @@ import {
   getGamesByCategory,
 } from "@/lib/games";
 import {
-  tableDurations,
   tableLevels,
   tableStatusLabels,
   tableStatuses,
@@ -49,7 +49,7 @@ const baseDefaultValues: CreateTableValues = {
   game: "",
   description: "",
   date: "",
-  duration: 240,
+  duration: 4,
   location: "",
   isOnline: false,
   isPrivate: false,
@@ -242,27 +242,63 @@ export default function TableForm({
             name="duration"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Durée</FormLabel>
-                <Select
-                  onValueChange={(value) => field.onChange(Number(value))}
-                  value={String(field.value ?? 240)}
-                >
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choisir une durée" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {tableDurations.map((duration) => (
-                      <SelectItem
-                        key={duration.value}
-                        value={String(duration.value)}
-                      >
-                        {duration.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormLabel>Durée (heures)</FormLabel>
+                <FormControl>
+                  <div className="flex items-center gap-2">
+                    {(() => {
+                      const current =
+                        typeof field.value === "number" && !Number.isNaN(field.value)
+                          ? field.value
+                          : 4;
+                      return (
+                        <>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={() => field.onChange(Math.max(1, current - 1))}
+                            disabled={current <= 1}
+                            aria-label="Diminuer la durée"
+                          >
+                            -
+                          </Button>
+                          <Input
+                            type="number"
+                            min={1}
+                            max={24}
+                            step={1}
+                            inputMode="numeric"
+                            className="text-center"
+                            value={field.value ?? 4}
+                            onChange={(event) =>
+                              field.onChange(
+                                event.target.value === ""
+                                  ? ""
+                                  : Number(event.target.value),
+                              )
+                            }
+                            onBlur={field.onBlur}
+                            name={field.name}
+                            ref={field.ref}
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            onClick={() => field.onChange(Math.min(24, current + 1))}
+                            disabled={current >= 24}
+                            aria-label="Augmenter la durée"
+                          >
+                            +
+                          </Button>
+                        </>
+                      );
+                    })()}
+                    <span className="min-w-10 text-sm text-muted-foreground">
+                      h
+                    </span>
+                  </div>
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
