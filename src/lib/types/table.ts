@@ -27,6 +27,7 @@ interface GameTable {
   duration: number;
   location: string;
   isOnline: boolean;
+  isPrivate?: boolean;
   maxPlayers: number;
   players: string[];
   playerProfiles?: TablePlayerProfile[];

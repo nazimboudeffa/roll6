@@ -61,6 +61,7 @@ export default function EditTablePage() {
           duration: data.table.duration ?? 240,
           location: data.table.location,
           isOnline: Boolean(data.table.isOnline),
+          isPrivate: Boolean(data.table.isPrivate),
           maxPlayers: data.table.maxPlayers,
           level: data.table.level,
           price: data.table.price ?? 0,

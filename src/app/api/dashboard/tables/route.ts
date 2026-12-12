@@ -29,6 +29,7 @@ export async function GET() {
         maxPlayers: gameTable.maxPlayers,
         playersCount: gameTable.players?.length ?? 0,
         status: gameTable.status,
+        isPrivate: Boolean(gameTable.isPrivate),
       })),
     });
   } catch (error) {

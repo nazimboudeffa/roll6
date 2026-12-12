@@ -16,7 +16,10 @@ export async function POST(request: NextRequest) {
 
     const skip = (page - 1) * tablesPerPage;
 
-    const mongoFilters: Record<string, unknown> = {};
+    const mongoFilters: Record<string, unknown> = {
+      // Les tables privées restent accessibles par URL, mais pas dans la liste publique.
+      isPrivate: { $ne: true },
+    };
 
     if (filters.title) {
       mongoFilters.title = { $regex: escapeRegex(filters.title), $options: "i" };

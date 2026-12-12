@@ -17,6 +17,7 @@ interface DashboardTable {
   maxPlayers: number;
   playersCount: number;
   status: "open" | "closed" | "draft";
+  isPrivate?: boolean;
 }
 
 export default function MyTables() {
@@ -125,11 +126,18 @@ export default function MyTables() {
               key={table._id}
               className="relative flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg"
             >
-              <span
-                className={`absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-medium ${getStatusClasses(table)}`}
-              >
-                {statusLabel}
-              </span>
+              <div className="absolute right-4 top-4 flex flex-col items-end gap-2">
+                <span
+                  className={`rounded-full px-3 py-1 text-xs font-medium ${getStatusClasses(table)}`}
+                >
+                  {statusLabel}
+                </span>
+                {table.isPrivate && (
+                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                    Privée
+                  </span>
+                )}
+              </div>
 
               <div className="min-w-0 pr-24">
                 <Link

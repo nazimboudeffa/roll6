@@ -9,6 +9,7 @@ import { createTable } from "./actions";
 
 const defaultValues: Partial<CreateTableValues> = {
   status: "open",
+  isPrivate: false,
 };
 
 export default function NewTablePage() {

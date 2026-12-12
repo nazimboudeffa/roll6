@@ -57,6 +57,7 @@ export async function updateTable(formData: FormData) {
           duration: data.duration,
           location: data.location,
           isOnline: data.isOnline,
+          isPrivate: data.isPrivate,
           maxPlayers: data.maxPlayers,
           level: data.level,
           price: data.price,

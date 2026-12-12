@@ -49,6 +49,7 @@ export async function createTable(formData: FormData) {
       duration: data.duration,
       location: data.location,
       isOnline: data.isOnline,
+      isPrivate: data.isPrivate,
       maxPlayers: data.maxPlayers,
       players: [],
       level: data.level,

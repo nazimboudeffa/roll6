@@ -19,6 +19,7 @@ export interface GameTableDocument {
   duration: number;
   location: string;
   isOnline: boolean;
+  isPrivate: boolean;
   maxPlayers: number;
   players: Types.ObjectId[];
   level: TableLevel;
@@ -71,6 +72,10 @@ const gameTableSchema = new Schema(
       required: true,
     },
     isOnline: {
+      type: Boolean,
+      default: false,
+    },
+    isPrivate: {
       type: Boolean,
       default: false,
     },

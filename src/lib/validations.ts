@@ -35,6 +35,12 @@ export const createTableSchema = z.object({
       z.boolean(),
     )
     .default(false),
+  isPrivate: z
+    .preprocess(
+      (val) => val === true || val === "true" || val === "on",
+      z.boolean(),
+    )
+    .default(false),
   maxPlayers: numberFromForm(4).pipe(
     z.number().int().min(1, "Il faut au moins une place").max(50),
   ),

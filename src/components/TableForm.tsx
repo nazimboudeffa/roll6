@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
@@ -52,6 +52,7 @@ const baseDefaultValues: CreateTableValues = {
   duration: 240,
   location: "",
   isOnline: false,
+  isPrivate: false,
   maxPlayers: 4,
   level: "Tous niveaux",
   price: 0,
@@ -121,6 +122,7 @@ export default function TableForm({
     formData.append("duration", String(values.duration));
     formData.append("location", values.location);
     formData.append("isOnline", String(values.isOnline));
+    formData.append("isPrivate", String(values.isPrivate));
     formData.append("maxPlayers", String(values.maxPlayers));
     formData.append("level", values.level);
     formData.append("price", String(values.price));
@@ -156,7 +158,7 @@ export default function TableForm({
                 <Input
                   {...field}
                   value={field.value ?? ""}
-                  placeholder="Ex. : La crypte du roi dÃ©chu"
+                  placeholder="Ex. : La crypte du roi déchu"
                 />
               </FormControl>
               <FormMessage />
@@ -240,14 +242,14 @@ export default function TableForm({
             name="duration"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>DurÃ©e</FormLabel>
+                <FormLabel>Durée</FormLabel>
                 <Select
                   onValueChange={(value) => field.onChange(Number(value))}
                   value={String(field.value ?? 240)}
                 >
                   <FormControl>
                     <SelectTrigger>
-                      <SelectValue placeholder="Choisir une durÃ©e" />
+                      <SelectValue placeholder="Choisir une durée" />
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
@@ -285,24 +287,51 @@ export default function TableForm({
           )}
         />
 
-        <FormField
-          control={control}
-          name="isOnline"
-          render={({ field }) => (
-            <FormItem className="flex flex-row items-center gap-2 space-y-0">
-              <FormControl>
-                <input
-                  type="checkbox"
-                  checked={Boolean(field.value)}
-                  onChange={(event) => field.onChange(event.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300"
-                />
-              </FormControl>
-              <FormLabel className="!mt-0">Partie en ligne</FormLabel>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="space-y-3">
+          <FormField
+            control={control}
+            name="isOnline"
+            render={({ field }) => (
+              <FormItem className="flex flex-row items-center gap-2 space-y-0">
+                <FormControl>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(field.value)}
+                    onChange={(event) => field.onChange(event.target.checked)}
+                    className="h-4 w-4 rounded border-gray-300"
+                  />
+                </FormControl>
+                <FormLabel className="!mt-0">Partie en ligne</FormLabel>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
+          <FormField
+            control={control}
+            name="isPrivate"
+            render={({ field }) => (
+              <FormItem className="space-y-1">
+                <div className="flex flex-row items-center gap-2">
+                  <FormControl>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(field.value)}
+                      onChange={(event) => field.onChange(event.target.checked)}
+                      className="h-4 w-4 rounded border-gray-300"
+                    />
+                  </FormControl>
+                  <FormLabel className="!mt-0">Table privée</FormLabel>
+                </div>
+                <p className="pl-6 text-sm text-muted-foreground">
+                  Les tables privées n&apos;apparaissent pas dans la liste
+                  publique, mais restent accessibles via leur lien.
+                </p>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
 
         <div className="grid gap-5 md:grid-cols-3">
           <FormField
@@ -362,7 +391,7 @@ export default function TableForm({
             name="price"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Prix par joueur (â‚¬)</FormLabel>
+                <FormLabel>Prix par joueur (€)</FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -395,7 +424,7 @@ export default function TableForm({
                   {...field}
                   value={field.value ?? ""}
                   className="min-h-32 resize-none"
-                  placeholder="PrÃ©sentez votre table : ambiance, scÃ©nario, niveau attendu, matÃ©riel fourni..."
+                  placeholder="Présentez votre table : ambiance, scénario, niveau attendu, matériel fourni..."
                 />
               </FormControl>
               <FormMessage />
@@ -414,7 +443,7 @@ export default function TableForm({
                   {...field}
                   value={field.value ?? ""}
                   type="url"
-                  placeholder="Discord, groupe privÃ©, formulaire..."
+                  placeholder="Discord, groupe privé, formulaire..."
                 />
               </FormControl>
               <FormMessage />

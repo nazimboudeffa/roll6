@@ -161,6 +161,11 @@ export default function TablePage({ slug }: TablePageProps) {
               >
                 {statusLabel}
               </span>
+              {table.isPrivate && (
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                  Table privée
+                </span>
+              )}
             </div>
             <h1 className="text-3xl font-bold tracking-tight">{table.title}</h1>
             <p className="text-muted-foreground">
@@ -288,6 +293,12 @@ export default function TablePage({ slug }: TablePageProps) {
 
         {actionError && (
           <p className="mt-3 text-sm text-red-600">{actionError}</p>
+        )}
+        {table.isPrivate && (
+          <p className="mt-4 text-sm text-muted-foreground">
+            Cette table est privée : elle n&apos;apparaît pas dans la liste
+            publique, mais reste accessible via son lien.
+          </p>
         )}
       </div>
 
