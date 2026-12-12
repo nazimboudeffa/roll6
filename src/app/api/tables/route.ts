@@ -28,7 +28,12 @@ export async function POST(request: NextRequest) {
       mongoFilters.game = filters.game;
     }
     if (filters.category && filters.category !== "Toutes") {
-      mongoFilters.category = filters.category;
+      const normalizedCategory =
+        filters.category === "JDR" ? "Jeu de rôle" : filters.category;
+      mongoFilters.category =
+        normalizedCategory === "Jeu de rôle"
+          ? { $in: ["Jeu de rôle", "JDR"] }
+          : normalizedCategory;
     }
     if (filters.location) {
       mongoFilters.location = {

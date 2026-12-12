@@ -5,7 +5,7 @@ const testimonials = [
     quote:
       "J'ai trouvé une table de Donjons & Dragons à dix minutes de chez moi. En deux clics, ma place était réservée. L'interface est simple et efficace !",
     name: "Camille R.",
-    role: "Joueuse de JDR",
+    role: "Joueuse de jeu de rôle",
   },
   {
     quote:

@@ -44,7 +44,7 @@ interface TableFormProps {
 
 const baseDefaultValues: CreateTableValues = {
   title: "",
-  category: "JDR",
+  category: "Jeu de rôle",
   game: "",
   description: "",
   date: "",
@@ -243,30 +243,25 @@ export default function TableForm({
               <FormItem>
                 <FormLabel>Durée (heures)</FormLabel>
                 <FormControl>
-                  <div className="flex items-center gap-2">
                   <Input
-                    type="number"
-                    min={1}
-                    max={24}
-                    step={1}
-                    inputMode="numeric"
-                    className="w-28"
-                    value={field.value ?? 4}
-                    onChange={(event) =>
-                      field.onChange(
-                        event.target.value === ""
-                          ? ""
-                          : Number(event.target.value),
-                      )
-                    }
-                    onBlur={field.onBlur}
-                    name={field.name}
-                    ref={field.ref}
-                  />
-                  <span className="min-w-10 text-sm text-muted-foreground">
-                    h
-                  </span>
-                </div>
+                  type="number"
+                  min={1}
+                  max={24}
+                  step={1}
+                  inputMode="numeric"
+                  className="w-full"
+                  value={field.value ?? 4}
+                  onChange={(event) =>
+                    field.onChange(
+                      event.target.value === ""
+                        ? ""
+                        : Number(event.target.value),
+                    )
+                  }
+                  onBlur={field.onBlur}
+                  name={field.name}
+                  ref={field.ref}
+                />
               </FormControl>
                 <FormMessage />
               </FormItem>

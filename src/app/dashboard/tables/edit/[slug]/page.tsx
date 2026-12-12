@@ -54,7 +54,8 @@ export default function EditTablePage() {
         setTableId(data.table._id);
         setInitialValues({
           title: data.table.title,
-          category: data.table.category,
+          category:
+            data.table.category === "JDR" ? "Jeu de rôle" : data.table.category,
           game: data.table.game,
           description: data.table.description,
           date: toDateTimeLocal(data.table.date),

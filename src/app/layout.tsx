@@ -25,7 +25,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://roll6.net"),
-  title: "Roll6 — Tables de JDR et jeux de société",
+  title: "Roll6 — Tables de jeu de rôle et jeux de société",
   description:
     "Roll6 vous permet de proposer des tables de jeu de rôle ou de jeux de société, de choisir un jeu et une date, et de réserver votre place auprès du meneur de jeu.",
   openGraph: {

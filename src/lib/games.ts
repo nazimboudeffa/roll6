@@ -1,6 +1,20 @@
-export const gameCategories = ["JDR", "Jeu de société"] as const;
+export const gameCategories = ["Jeu de rôle", "Jeu de société"] as const;
 
 export type GameCategory = (typeof gameCategories)[number];
+
+const legacyCategoryAliases: Record<string, GameCategory> = {
+  JDR: "Jeu de rôle",
+};
+
+export function normalizeGameCategory(
+  category: string | undefined | null,
+): GameCategory | "" | undefined {
+  if (!category) return (category ?? undefined) as "" | undefined;
+  if ((gameCategories as readonly string[]).includes(category)) {
+    return category as GameCategory;
+  }
+  return legacyCategoryAliases[category] ?? (category as GameCategory);
+}
 
 export interface GameOption {
   name: string;
@@ -13,36 +27,36 @@ export interface GameOption {
  */
 export const games: GameOption[] = [
   // Jeux de rôle
-  { name: "Donjons & Dragons 5e", category: "JDR" },
-  { name: "Donjons & Dragons 2024", category: "JDR" },
-  { name: "Pathfinder 2e", category: "JDR" },
-  { name: "L'Appel de Cthulhu 7e", category: "JDR" },
-  { name: "Warhammer Fantasy Roleplay", category: "JDR" },
-  { name: "Vampire : La Mascarade", category: "JDR" },
-  { name: "Chroniques Oubliées Fantasy", category: "JDR" },
-  { name: "Chroniques Oubliées Contemporain", category: "JDR" },
-  { name: "Le Donjon de Naheulbeuk", category: "JDR" },
-  { name: "Star Wars : Aux Confins de l'Empire", category: "JDR" },
-  { name: "Cyberpunk RED", category: "JDR" },
-  { name: "Alien : Le Jeu de Rôle", category: "JDR" },
-  { name: "Blades in the Dark", category: "JDR" },
-  { name: "Dungeon World", category: "JDR" },
-  { name: "Shadowrun", category: "JDR" },
-  { name: "Deadlands", category: "JDR" },
-  { name: "Numenera", category: "JDR" },
-  { name: "Les Lames du Cardinal", category: "JDR" },
-  { name: "Capharnaüm", category: "JDR" },
-  { name: "Polaris", category: "JDR" },
-  { name: "Ryuutama", category: "JDR" },
-  { name: "Monster of the Week", category: "JDR" },
-  { name: "Avatar Legends", category: "JDR" },
-  { name: "The One Ring", category: "JDR" },
-  { name: "Tales from the Loop", category: "JDR" },
-  { name: "Vaesen", category: "JDR" },
-  { name: "Delta Green", category: "JDR" },
-  { name: "Mörk Borg", category: "JDR" },
-  { name: "Fabula Ultima", category: "JDR" },
-  { name: "Kids on Bikes", category: "JDR" },
+  { name: "Donjons & Dragons 5e", category: "Jeu de rôle" },
+  { name: "Donjons & Dragons 2024", category: "Jeu de rôle" },
+  { name: "Pathfinder 2e", category: "Jeu de rôle" },
+  { name: "L'Appel de Cthulhu 7e", category: "Jeu de rôle" },
+  { name: "Warhammer Fantasy Roleplay", category: "Jeu de rôle" },
+  { name: "Vampire : La Mascarade", category: "Jeu de rôle" },
+  { name: "Chroniques Oubliées Fantasy", category: "Jeu de rôle" },
+  { name: "Chroniques Oubliées Contemporain", category: "Jeu de rôle" },
+  { name: "Le Donjon de Naheulbeuk", category: "Jeu de rôle" },
+  { name: "Star Wars : Aux Confins de l'Empire", category: "Jeu de rôle" },
+  { name: "Cyberpunk RED", category: "Jeu de rôle" },
+  { name: "Alien : Le Jeu de Rôle", category: "Jeu de rôle" },
+  { name: "Blades in the Dark", category: "Jeu de rôle" },
+  { name: "Dungeon World", category: "Jeu de rôle" },
+  { name: "Shadowrun", category: "Jeu de rôle" },
+  { name: "Deadlands", category: "Jeu de rôle" },
+  { name: "Numenera", category: "Jeu de rôle" },
+  { name: "Les Lames du Cardinal", category: "Jeu de rôle" },
+  { name: "Capharnaüm", category: "Jeu de rôle" },
+  { name: "Polaris", category: "Jeu de rôle" },
+  { name: "Ryuutama", category: "Jeu de rôle" },
+  { name: "Monster of the Week", category: "Jeu de rôle" },
+  { name: "Avatar Legends", category: "Jeu de rôle" },
+  { name: "The One Ring", category: "Jeu de rôle" },
+  { name: "Tales from the Loop", category: "Jeu de rôle" },
+  { name: "Vaesen", category: "Jeu de rôle" },
+  { name: "Delta Green", category: "Jeu de rôle" },
+  { name: "Mörk Borg", category: "Jeu de rôle" },
+  { name: "Fabula Ultima", category: "Jeu de rôle" },
+  { name: "Kids on Bikes", category: "Jeu de rôle" },
 
   // Jeux de société
   { name: "Catan", category: "Jeu de société" },
@@ -100,8 +114,9 @@ export const games: GameOption[] = [
 export const gameNames = games.map((game) => game.name);
 
 export function getGamesByCategory(category: GameCategory | "" | undefined) {
-  if (!category) return games;
-  return games.filter((game) => game.category === category);
+  const normalized = normalizeGameCategory(category);
+  if (!normalized) return games;
+  return games.filter((game) => game.category === normalized);
 }
 
 export function getGameCategory(name: string): GameCategory | undefined {

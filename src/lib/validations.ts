@@ -14,7 +14,10 @@ export const createTableSchema = z.object({
   title: requiredString
     .min(3, "Le titre doit contenir au moins 3 caractères")
     .max(120, "Le titre ne peut pas dépasser 120 caractères"),
-  category: z.enum(["JDR", "Jeu de société"]),
+  category: z.preprocess(
+    (val) => (val === "JDR" ? "Jeu de rôle" : val),
+    z.enum(["Jeu de rôle", "Jeu de société"]),
+  ),
   game: requiredString
     .max(120)
     .refine((value) => gameNames.includes(value), {
