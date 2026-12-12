@@ -68,14 +68,13 @@ export default function About() {
           <MessagesSquare className="w-6 h-6 mr-2 text-gray-700" /> Nous contacter
         </h2>
         <p>
-          Si vous trouvez un bug, ouvrez une issue sur{" "}
+          Un problème technique ? Contactez-nous sur{" "}
           <Link
-            href="https://github.com/nazimboudeffa/roll6"
+            href="https://codewithadu.de/"
             className="text-blue-500 hover:underline ml-1"
           >
-            GitHub
+            codewithadu.de
           </Link>
-          .
         </p>
       </section>
 
