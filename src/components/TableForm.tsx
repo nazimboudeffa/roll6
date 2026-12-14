@@ -154,7 +154,7 @@ export default function TableForm({
           name="title"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Titre de la table</FormLabel>
+              <FormLabel>Titre de la table <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
               <FormControl>
                 <Input
                   {...field}
@@ -173,7 +173,7 @@ export default function TableForm({
             name="category"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Catégorie</FormLabel>
+                <FormLabel>Catégorie <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -198,7 +198,7 @@ export default function TableForm({
             name="game"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Jeu</FormLabel>
+                <FormLabel>Jeu <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -225,7 +225,7 @@ export default function TableForm({
             name="date"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date et heure</FormLabel>
+                <FormLabel>Date et heure <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -243,7 +243,7 @@ export default function TableForm({
             name="duration"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Durée (heures)</FormLabel>
+                <FormLabel>Durée (heures) <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <FormControl>
                   <Input
                   type="number"
@@ -276,7 +276,7 @@ export default function TableForm({
           name="location"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Lieu</FormLabel>
+              <FormLabel>Lieu <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
               <FormControl>
                 <CityInput
                   {...field}
@@ -303,7 +303,7 @@ export default function TableForm({
                     className="h-4 w-4 rounded border-gray-300"
                   />
                 </FormControl>
-                <FormLabel className="!mt-0">Partie en ligne</FormLabel>
+                <FormLabel className="!mt-0">Partie en ligne <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
                 <FormMessage />
               </FormItem>
             )}
@@ -323,7 +323,7 @@ export default function TableForm({
                       className="h-4 w-4 rounded border-gray-300"
                     />
                   </FormControl>
-                  <FormLabel className="!mt-0">Table privée</FormLabel>
+                  <FormLabel className="!mt-0">Table privée <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
                 </div>
                 <p className="pl-6 text-sm text-muted-foreground">
                   Les tables privées n&apos;apparaissent pas dans la liste
@@ -341,7 +341,7 @@ export default function TableForm({
             name="maxPlayers"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Nombre de places</FormLabel>
+                <FormLabel>Nombre de places <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -368,7 +368,7 @@ export default function TableForm({
             name="level"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Niveau</FormLabel>
+                <FormLabel>Niveau <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger>
@@ -393,7 +393,7 @@ export default function TableForm({
             name="price"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Prix par joueur (€)</FormLabel>
+                <FormLabel>Prix par joueur (€) <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -420,7 +420,7 @@ export default function TableForm({
           name="description"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Description</FormLabel>
+              <FormLabel>Description <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
               <FormControl>
                 <Textarea
                   {...field}
@@ -439,7 +439,7 @@ export default function TableForm({
           name="contactUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Lien de contact (optionnel)</FormLabel>
+              <FormLabel>Lien de contact <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
               <FormControl>
                 <Input
                   {...field}
@@ -458,7 +458,7 @@ export default function TableForm({
           name="pollUrl"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Lien de sondage (optionnel)</FormLabel>
+              <FormLabel>Lien de sondage <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
               <FormControl>
                 <Input
                   {...field}
@@ -481,7 +481,7 @@ export default function TableForm({
           name="status"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Statut</FormLabel>
+              <FormLabel>Statut <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
               <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger>
