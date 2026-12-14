@@ -335,45 +335,29 @@ export default function TablePage({ slug }: TablePageProps) {
             </p>
           ) : (
             <ul className="space-y-3">
-              {(table.playerProfiles ?? []).map((player) => {
-                const content = (
-                  <>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={getAvatarSource(player.image ?? null)}
-                      alt=""
-                      className="h-9 w-9 rounded-full border object-cover"
-                    />
-                    <div className="min-w-0">
-                      <span className="block truncate text-sm font-medium group-hover:underline">
-                        {player.name ?? player.username ?? "Joueur"}
-                      </span>
-                      {player.username && (
-                        <span className="block truncate text-xs text-muted-foreground">
-                          @{player.username}
-                        </span>
-                      )}
-                    </div>
-                  </>
-                );
-
-                return (
-                  <li key={player.userId}>
+              {(table.playerProfiles ?? []).map((player) => (
+                <li key={player.userId} className="flex items-center gap-3">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={getAvatarSource(player.image ?? null)}
+                    alt=""
+                    className="h-9 w-9 rounded-full border object-cover"
+                  />
+                  <div className="min-w-0">
+                    <span className="block truncate text-sm font-medium">
+                      {player.name ?? player.username ?? "Joueur"}
+                    </span>
                     {player.username ? (
                       <Link
                         href={`/u/${player.username}`}
-                        className="group flex items-center gap-3 rounded-md -mx-2 px-2 py-1 hover:bg-muted/50"
+                        className="block truncate text-xs text-muted-foreground hover:underline"
                       >
-                        {content}
+                        @{player.username}
                       </Link>
-                    ) : (
-                      <div className="flex items-center gap-3 px-2 py-1">
-                        {content}
-                      </div>
-                    )}
-                  </li>
-                );
-              })}
+                    ) : null}
+                  </div>
+                </li>
+              ))}
             </ul>
           )}
 
