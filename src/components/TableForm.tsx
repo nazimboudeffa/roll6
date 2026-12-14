@@ -118,7 +118,9 @@ export default function TableForm({
     formData.append("category", values.category);
     formData.append("game", values.game);
     formData.append("description", values.description);
-    formData.append("date", values.date);
+    // Send an unambiguous UTC instant (the datetime-local value is interpreted
+    // in the browser's local timezone, avoiding server-timezone drift).
+    formData.append("date", new Date(values.date).toISOString());
     formData.append("duration", String(values.duration));
     formData.append("location", values.location);
     formData.append("isOnline", String(values.isOnline));
