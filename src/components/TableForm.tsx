@@ -464,11 +464,11 @@ export default function TableForm({
                   {...field}
                   value={field.value ?? ""}
                   type="url"
-                  placeholder="https://www.jdr.ninja/outils/planifier-une-partie/..."
+                  placeholder="https://framadate.org/polls/..."
                 />
               </FormControl>
               <p className="text-sm text-muted-foreground">
-                Partagez un sondage (ex. JDR Ninja, Framadate) pour choisir la
+                Partagez un sondage (ex. Framadate, JDR Ninja, etc.) pour choisir la
                 date avec vos joueurs.
               </p>
               <FormMessage />
