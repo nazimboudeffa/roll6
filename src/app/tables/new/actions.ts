@@ -55,6 +55,7 @@ export async function createTable(formData: FormData) {
       level: data.level,
       price: data.price,
       contactUrl: data.contactUrl || undefined,
+      pollUrl: data.pollUrl || undefined,
       status: data.status,
     });
   } catch (error) {

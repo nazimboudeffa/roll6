@@ -56,6 +56,7 @@ const baseDefaultValues: CreateTableValues = {
   level: "Tous niveaux",
   price: 0,
   contactUrl: "",
+  pollUrl: "",
   status: "open",
 };
 
@@ -126,6 +127,7 @@ export default function TableForm({
     formData.append("level", values.level);
     formData.append("price", String(values.price));
     formData.append("contactUrl", values.contactUrl ?? "");
+    formData.append("pollUrl", values.pollUrl ?? "");
     formData.append("status", values.status);
 
     try {
@@ -446,6 +448,29 @@ export default function TableForm({
                   placeholder="Discord, groupe privé, formulaire..."
                 />
               </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={control}
+          name="pollUrl"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Lien de sondage (optionnel)</FormLabel>
+              <FormControl>
+                <Input
+                  {...field}
+                  value={field.value ?? ""}
+                  type="url"
+                  placeholder="https://www.jdr.ninja/outils/planifier-une-partie/..."
+                />
+              </FormControl>
+              <p className="text-sm text-muted-foreground">
+                Partagez un sondage (ex. JDR Ninja, Framadate) pour choisir la
+                date avec vos joueurs.
+              </p>
               <FormMessage />
             </FormItem>
           )}

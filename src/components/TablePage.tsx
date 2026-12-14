@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import {
+  CalendarCheck2,
   CalendarDays,
   Clock,
   Coins,
@@ -287,6 +288,18 @@ export default function TablePage({ slug }: TablePageProps) {
             >
               <ExternalLink className="mr-2 h-4 w-4" />
               Contacter le MJ
+            </a>
+          )}
+
+          {table.pollUrl && (
+            <a
+              href={table.pollUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              <CalendarCheck2 className="mr-2 h-4 w-4" />
+              Répondre au sondage
             </a>
           )}
         </div>

@@ -72,6 +72,7 @@ export default function EditTablePage() {
           level: data.table.level,
           price: data.table.price ?? 0,
           contactUrl: data.table.contactUrl ?? "",
+          pollUrl: data.table.pollUrl ?? "",
           status: data.table.status,
         });
       } catch (err) {

@@ -35,6 +35,7 @@ interface GameTable {
   level: TableLevel;
   price: number;
   contactUrl?: string;
+  pollUrl?: string;
   status: TableStatus;
   createdAt: Date;
   updatedAt?: Date;

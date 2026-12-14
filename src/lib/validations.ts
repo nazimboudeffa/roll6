@@ -58,6 +58,12 @@ export const createTableSchema = z.object({
   contactUrl: z
     .union([z.string().url("Doit être une URL valide"), z.literal("")])
     .optional(),
+  pollUrl: z
+    .union([
+      z.string().url("Doit être une URL valide (https://...)"),
+      z.literal(""),
+    ])
+    .optional(),
   status: z.enum(["open", "closed", "draft"]),
 });
 

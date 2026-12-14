@@ -25,6 +25,7 @@ export interface GameTableDocument {
   level: TableLevel;
   price: number;
   contactUrl?: string;
+  pollUrl?: string;
   status: TableStatus;
   createdAt: Date;
   updatedAt: Date;
@@ -100,6 +101,10 @@ const gameTableSchema = new Schema(
       default: 0,
     },
     contactUrl: {
+      type: String,
+      required: false,
+    },
+    pollUrl: {
       type: String,
       required: false,
     },
