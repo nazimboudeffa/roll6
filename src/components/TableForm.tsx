@@ -359,9 +359,9 @@ export default function TableForm({
                   <Input
                     {...field}
                     type="number"
-                    min={1}
+                    min={2}
                     max={50}
-                    value={field.value ?? 4}
+                    value={field.value ?? 5}
                     onChange={(event) =>
                       field.onChange(
                         event.target.value === ""
