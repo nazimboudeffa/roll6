@@ -45,7 +45,12 @@ export async function POST(request: NextRequest) {
       mongoFilters.status = filters.status;
     }
     if (!includePast) {
-      mongoFilters.date = { $gte: startOfDay(new Date()) };
+      const today = startOfDay(new Date());
+      mongoFilters.$or = [
+        { date: { $gte: today } },
+        { date: { $exists: false } },
+        { date: null },
+      ];
     }
 
     const tables = await GameTable.find(mongoFilters)

@@ -542,14 +542,14 @@ Voir la [configuration d'authentification](./architecture.md#8-authentification-
 ### 6.1 `createTable(formData)`
 
 **Fichier :** `src/app/tables/new/actions.ts`  
-**Entrée :** `FormData` avec les champs de `createTableSchema` (`title`, `category`, `game`, `description`, `date`, `duration`, `location`, `isOnline`, `maxPlayers`, `level`, `price`, `contactUrl`, `status`).  
+**Entrée :** `FormData` avec les champs de `createTableSchema` (`title`, `category`, `game`, `description`, `duration`, `location`, `isOnline`, `maxPlayers`, `level`, `status` ; `date`, `price`, `contactUrl`, `pollUrl` et `isPrivate` sont optionnels).  
 **Comportement :**
 
 1. `auth()` obligatoire ;
 2. `connectDB()` ;
 3. validation Zod ;
 4. cohérence jeu/catégorie ;
-5. validation de la date ;
+5. validation de la date si elle est fournie ;
 6. création avec `userId`, `slug`, `players: []`.
 
 **Sortie :** aucune valeur ; lève une exception en cas d'erreur. Le client redirige vers `/table-submitted`.

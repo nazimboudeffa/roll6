@@ -12,7 +12,7 @@ interface DashboardTable {
   slug: string;
   game: string;
   category: string;
-  date: string;
+  date?: string;
   location: string;
   maxPlayers: number;
   playersCount: number;

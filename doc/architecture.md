@@ -196,7 +196,7 @@ Utilisateur                Application                     SMTP / MongoDB
 /tables (client)
   ├─ lit les query params : title, game, category, location, page
   ├─ POST /api/tables { filtres, page, tablesPerPage: 8, status: "open" }
-  │     ├─ construit un filtre Mongo ($regex échappé, égalité, date >= aujourd'hui)
+  │     ├─ construit un filtre Mongo ($regex échappé, égalité, date >= aujourd'hui ou absente)
   │     ├─ trie par date croissante puis createdAt décroissant
   │     └─ renvoie { tables, total }
   └─ affiche TableResults + pagination

@@ -11,7 +11,7 @@ interface RegisteredTable {
   title: string;
   slug: string;
   game: string;
-  date: string;
+  date?: string;
   location: string;
   isOnline: boolean;
 }

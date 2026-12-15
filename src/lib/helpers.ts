@@ -46,9 +46,9 @@ export function formatTableDate(date: string | Date | undefined) {
 }
 
 export function formatShortTableDate(date: string | Date | undefined) {
-  if (!date) return "";
+  if (!date) return "Date à confirmer";
   const parsed = typeof date === "string" ? new Date(date) : date;
-  if (!isValid(parsed)) return "";
+  if (!isValid(parsed)) return "Date à confirmer";
   return format(parsed, "EEE d MMM 'à' HH:mm", { locale: fr });
 }
 

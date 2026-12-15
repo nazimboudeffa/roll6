@@ -47,7 +47,7 @@ const baseDefaultValues: CreateTableValues = {
   category: "Jeu de rôle",
   game: "",
   description: "",
-  date: "",
+  date: undefined,
   duration: 4,
   location: "",
   isOnline: false,
@@ -118,9 +118,12 @@ export default function TableForm({
     formData.append("category", values.category);
     formData.append("game", values.game);
     formData.append("description", values.description);
-    // Send an unambiguous UTC instant (the datetime-local value is interpreted
-    // in the browser's local timezone, avoiding server-timezone drift).
-    formData.append("date", new Date(values.date).toISOString());
+    // Send an unambiguous UTC instant when a date is set (the datetime-local
+    // value is interpreted in the browser's local timezone, avoiding drift).
+    formData.append(
+      "date",
+      values.date ? new Date(values.date).toISOString() : "",
+    );
     formData.append("duration", String(values.duration));
     formData.append("location", values.location);
     formData.append("isOnline", String(values.isOnline));
@@ -229,12 +232,15 @@ export default function TableForm({
             name="date"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date et heure <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
+                <FormLabel>Date et heure <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="datetime-local"
                     value={field.value ?? ""}
+                    onChange={(event) =>
+                      field.onChange(event.target.value || undefined)
+                    }
                   />
                 </FormControl>
                 <FormMessage />

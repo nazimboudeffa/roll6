@@ -124,7 +124,7 @@ Aucun profil n'est créé automatiquement à l'inscription. Le premier enregistr
 | `game` | `string` | ✅ | — | Nom du jeu, doit exister dans `src/lib/games.ts` |
 | `category` | `"JDR" \| "Jeu de société"` | ✅ | — | Catégorie du jeu |
 | `description` | `string` | ✅ | — | Description, rendue en Markdown |
-| `date` | `Date` | ✅ | — | Date et heure de la partie |
+| `date` | `Date` | ❌ | — | Date et heure de la partie (si prévue) |
 | `duration` | `number` | ❌ | `240` | Durée en minutes |
 | `location` | `string` | ✅ | — | Ville ou lieu (ou libellé si en ligne) |
 | `isOnline` | `boolean` | ❌ | `false` | Partie en ligne |
@@ -213,7 +213,7 @@ Première connexion par lien magique
 /tables/new → createTable()
   → status par défaut "open" (formulaire)
   → players = []
-  → visible dans /tables si status = "open" et date >= aujourd'hui
+  → visible dans /tables si status = "open" et (date >= aujourd'hui ou date absente)
 ```
 
 ### Inscription
@@ -233,7 +233,7 @@ POST /api/table/register { action: "leave" }
 
 ### Passage dans le passé
 
-Une table dont la `date` est antérieure à `startOfDay(now)` n'apparaît plus dans la liste publique (`includePast` vaut `false` par défaut). Elle reste accessible par son slug et dans le tableau de bord du propriétaire.
+Une table dont la `date` est antérieure à `startOfDay(now)` n'apparaît plus dans la liste publique (`includePast` vaut `false` par défaut). Les tables sans date restent visibles (affichées « Date à confirmer »). Toutes restent accessibles par leur slug et dans le tableau de bord du propriétaire.
 
 ### Suppression
 
@@ -306,7 +306,11 @@ await client.close();
 ```js
 {
   status: "open",
-  date: { $gte: startOfDay(new Date()) },
+  $or: [
+    { date: { $gte: startOfDay(new Date()) } },
+    { date: { $exists: false } },
+    { date: null }
+  ],
   title: { $regex: "<échappé>", $options: "i" },
   game: "Catan",
   category: "Jeu de société",

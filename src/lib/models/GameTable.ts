@@ -15,7 +15,7 @@ export interface GameTableDocument {
   game: string;
   category: GameCategory;
   description: string;
-  date: Date;
+  date?: Date;
   duration: number;
   location: string;
   isOnline: boolean;
@@ -62,7 +62,6 @@ const gameTableSchema = new Schema(
     },
     date: {
       type: Date,
-      required: true,
     },
     duration: {
       type: Number,

@@ -27,7 +27,16 @@ export const createTableSchema = z.object({
     .string()
     .min(10, "Décrivez votre table en au moins 10 caractères")
     .max(2000, "La description ne peut pas dépasser 2000 caractères"),
-  date: z.string().min(1, "Choisissez une date et une heure"),
+  date: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : val),
+    z
+      .string()
+      .refine(
+        (value) => !Number.isNaN(new Date(value).getTime()),
+        "Date invalide",
+      )
+      .optional(),
+  ),
   duration: numberFromForm(4).pipe(
     z
       .number()

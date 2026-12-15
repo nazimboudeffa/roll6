@@ -23,7 +23,7 @@ interface GameTable {
   game: string;
   category: GameCategory;
   description: string;
-  date: string | Date;
+  date?: string | Date;
   duration: number;
   location: string;
   isOnline: boolean;

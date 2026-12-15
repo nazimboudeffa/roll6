@@ -32,9 +32,9 @@ export async function createTable(formData: FormData) {
       throw new Error("Le jeu sélectionné ne correspond pas à la catégorie");
     }
 
-    const date = new Date(data.date);
+    const date = data.date ? new Date(data.date) : undefined;
 
-    if (Number.isNaN(date.getTime())) {
+    if (date && Number.isNaN(date.getTime())) {
       throw new Error("Date invalide");
     }
 
@@ -45,7 +45,7 @@ export async function createTable(formData: FormData) {
       game: data.game,
       category: data.category,
       description: data.description,
-      date,
+      ...(date ? { date } : {}),
       duration: data.duration,
       location: data.location,
       isOnline: data.isOnline,
