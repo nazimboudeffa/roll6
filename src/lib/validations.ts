@@ -52,8 +52,8 @@ export const createTableSchema = z.object({
       z.boolean(),
     )
     .default(false),
-  maxPlayers: numberFromForm(4).pipe(
-    z.number().int().min(1, "Il faut au moins une place").max(50),
+  maxPlayers: numberFromForm(5).pipe(
+    z.number().int().min(2, "Il faut au moins 2 places").max(50),
   ),
   level: z.enum(["Tous niveaux", "Débutant", "Intermédiaire", "Expert"]),
   price: z.preprocess(

@@ -128,7 +128,7 @@ Aucun profil n'est créé automatiquement à l'inscription. Le premier enregistr
 | `duration` | `number` | ❌ | `240` | Durée en minutes |
 | `location` | `string` | ✅ | — | Ville ou lieu (ou libellé si en ligne) |
 | `isOnline` | `boolean` | ❌ | `false` | Partie en ligne |
-| `maxPlayers` | `number` | ✅ | — | Nombre maximum de joueurs (`min: 1`) |
+| `maxPlayers` | `number` | ✅ | — | Nombre maximum de joueurs (`min: 2`, défaut formulaire `5`) |
 | `players` | `ObjectId[]` (ref `User`) | ❌ | `[]` | Joueurs inscrits |
 | `level` | `"Tous niveaux" \| "Débutant" \| "Intermédiaire" \| "Expert"` | ❌ | `"Tous niveaux"` | Niveau attendu |
 | `price` | `number` | ❌ | `0` | Prix par joueur en euros (`min: 0`) |

@@ -52,7 +52,7 @@ const baseDefaultValues: CreateTableValues = {
   location: "",
   isOnline: false,
   isPrivate: false,
-  maxPlayers: 4,
+  maxPlayers: 5,
   level: "Tous niveaux",
   price: undefined,
   contactUrl: "",

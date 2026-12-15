@@ -82,7 +82,7 @@ const gameTableSchema = new Schema(
     maxPlayers: {
       type: Number,
       required: true,
-      min: 1,
+      min: 2,
     },
     players: {
       type: [Schema.Types.ObjectId],
