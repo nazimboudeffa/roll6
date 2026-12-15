@@ -407,8 +407,8 @@ export default function TableForm({
             control={control}
             name="price"
             render={({ field }) => (
-              <FormItem>
-                <FormLabel>Prix par joueur (€) <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
+              <FormItem className="opacity-60">
+                <FormLabel className="text-muted-foreground">Prix par joueur (€) <span className="font-normal">(optionnel)</span></FormLabel>
                 <FormControl>
                   <Input
                     {...field}
@@ -425,7 +425,7 @@ export default function TableForm({
                     }
                   />
                 </FormControl>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   Roll6 n&apos;encourage pas à faire payer les tables.
                 </p>
                 <FormMessage />
