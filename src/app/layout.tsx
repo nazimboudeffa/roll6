@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: "Roll6",
     images: [
       {
-        url: "/jannis-brandt-4mHaSX8zvJI-unsplash.jpg",
+        url: "/still-life-objects-with-role-playing-game-sheet_2.jpg",
         width: 1200,
         height: 630,
         alt: "Roll6",
