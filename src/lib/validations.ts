@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { gameNames } from "./games";
 
 const requiredString = z.string().min(1, "Requis");
 
@@ -18,11 +17,7 @@ export const createTableSchema = z.object({
     (val) => (val === "JDR" ? "Jeu de rôle" : val),
     z.enum(["Jeu de rôle", "Jeu de société"]),
   ),
-  game: requiredString
-    .max(120)
-    .refine((value) => gameNames.includes(value), {
-      message: "Choisissez un jeu dans la liste",
-    }),
+  game: requiredString.max(120, "Le nom du jeu est trop long"),
   description: z
     .string()
     .min(10, "Décrivez votre table en au moins 10 caractères")

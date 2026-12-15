@@ -32,7 +32,9 @@ export async function updateTable(formData: FormData) {
 
     const data = parsed.data;
 
-    if (getGameCategory(data.game) !== data.category) {
+    const knownGameCategory = getGameCategory(data.game);
+
+    if (knownGameCategory && knownGameCategory !== data.category) {
       throw new Error("Le jeu sélectionné ne correspond pas à la catégorie");
     }
 

@@ -98,7 +98,7 @@ Cela garantit la présence de `session.user.id`, mais élargit aussi la session 
 ### Règles et contraintes
 
 - `bio` est `required: true` dans le schéma Mongoose, mais le formulaire accepte une chaîne vide. Une bio vide passe donc si le champ est présent.
-- `favoriteGames` n'a pas de contrainte de longueur au niveau Mongoose : la limite de 3 est appliquée par `profileSchema` côté client et par `GamesInput`.
+- `favoriteGames` n'a pas de contrainte de longueur au niveau Mongoose : la limite de 3 est appliquée par `profileSchema` côté client et par `GamesInput`. Les jeux peuvent être choisis dans le catalogue ou saisis librement.
 - `image` stocke un **nom de fichier**, pas une URL. La résolution se fait via `getAvatarSource()` dans `src/lib/avatars.ts`.
 - `username` n'a **pas d'index unique** actuellement. Voir la section [Index](#7-index).
 - Aucun champ e-mail n'est dupliqué dans le profil : les données de contact restent dans `users`.
@@ -121,7 +121,7 @@ Aucun profil n'est créé automatiquement à l'inscription. Le premier enregistr
 | `userId` | `ObjectId` (ref `User`) | ✅ | — | Meneur de jeu propriétaire |
 | `title` | `string` | ✅ | — | Titre de la table |
 | `slug` | `string` | ✅ | — | Identifiant d'URL, **unique** |
-| `game` | `string` | ✅ | — | Nom du jeu, doit exister dans `src/lib/games.ts` |
+| `game` | `string` | ✅ | — | Nom du jeu (libre, avec suggestions depuis `src/lib/games.ts`) |
 | `category` | `"JDR" \| "Jeu de société"` | ✅ | — | Catégorie du jeu |
 | `description` | `string` | ✅ | — | Description, rendue en Markdown |
 | `date` | `Date` | ❌ | — | Date et heure de la partie (si prévue) |
@@ -139,7 +139,7 @@ Aucun profil n'est créé automatiquement à l'inscription. Le premier enregistr
 
 ### Règles et contraintes
 
-- Le couple `game` / `category` est vérifié dans les Server Actions via `getGameCategory(data.game) !== data.category`.
+- Le couple `game` / `category` est vérifié dans les Server Actions uniquement pour les jeux connus du catalogue (`getGameCategory`). Un jeu saisi librement est associé à la catégorie choisie dans le formulaire.
 - `slug` est généré à la création : `toSlug(title) + "-" + nanoid(10)`. Le slug est stable lors d'une modification (le titre peut changer sans casser l'URL).
 - `players` contient des **références** vers `users`, pas des profils dénormalisés. L'API de détail résout les profils à la lecture.
 - Le statut `draft` existe mais le formulaire de création envoie `open` par défaut. Un brouillon reste visible via l'API si on ne filtre pas sur `status`, mais la liste publique force `status: "open"`.

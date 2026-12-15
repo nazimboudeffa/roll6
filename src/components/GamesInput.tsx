@@ -11,7 +11,13 @@ interface GamesInputProps
 }
 
 export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput(
-  { onGamesSelected, knownGames = [], maxGames = 3, ...props },
+  {
+    onGamesSelected,
+    knownGames = [],
+    maxGames = 3,
+    placeholder = "Rechercher ou saisir un jeu...",
+    ...props
+  },
   ref,
 ) {
   const [searchInput, setSearchInput] = useState("");
@@ -28,10 +34,12 @@ export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [knownGamesKey]);
 
-  const results = useMemo(() => {
-    if (!searchInput.trim()) return [];
+  const trimmedSearch = searchInput.trim();
 
-    const searchWords = searchInput.split(" ");
+  const results = useMemo(() => {
+    if (!trimmedSearch) return [];
+
+    const searchWords = trimmedSearch.split(/\s+/);
 
     return games
       .map((game) => game.name)
@@ -41,18 +49,49 @@ export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput
           searchWords.every((word) => name.toLowerCase().includes(word.toLowerCase())),
       )
       .slice(0, 5);
-  }, [searchInput]);
+  }, [trimmedSearch]);
+
+  const isAlreadySelected = selectedGames.some(
+    (game) => game.toLowerCase() === trimmedSearch.toLowerCase(),
+  );
+  const isKnownGame = games.some(
+    (game) => game.name.toLowerCase() === trimmedSearch.toLowerCase(),
+  );
+  const canAddCustom =
+    Boolean(trimmedSearch) &&
+    !isAlreadySelected &&
+    !isKnownGame &&
+    selectedGames.length < maxGames;
 
   function addGame(game: string) {
-    if (selectedGames.includes(game) || selectedGames.length >= maxGames) {
+    const name = game.trim();
+    if (!name) return;
+
+    if (
+      selectedGames.some(
+        (selected) => selected.toLowerCase() === name.toLowerCase(),
+      ) ||
+      selectedGames.length >= maxGames
+    ) {
       setSearchInput("");
       return;
     }
 
-    const updated = [...selectedGames, game];
+    const updated = [...selectedGames, name];
     setSelectedGames(updated);
     onGamesSelected(updated);
     setSearchInput("");
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+
+    if (canAddCustom) {
+      addGame(trimmedSearch);
+    } else if (results.length) {
+      addGame(results[0]);
+    }
   }
 
   function removeGame(game: string) {
@@ -64,18 +103,21 @@ export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput
   return (
     <div className="relative">
       <Input
-        placeholder="Rechercher un jeu..."
+        {...props}
+        placeholder={placeholder}
         type="search"
         value={searchInput}
         onChange={(event) => setSearchInput(event.target.value)}
+        onKeyDown={handleKeyDown}
         onFocus={() => setHasFocus(true)}
         onBlur={() => setHasFocus(false)}
-        {...props}
         ref={ref}
       />
-      {searchInput.trim() && hasFocus && (
+      {trimmedSearch && hasFocus && (
         <div className="absolute z-20 w-full divide-y rounded-b-lg border-x border-b bg-background shadow-xl">
-          {!results.length && <p className="p-3">Aucun jeu trouvé.</p>}
+          {!results.length && !canAddCustom && (
+            <p className="p-3">Aucun jeu trouvé.</p>
+          )}
           {results.map((game) => (
             <button
               key={game}
@@ -89,6 +131,18 @@ export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput
               {game}
             </button>
           ))}
+          {canAddCustom && (
+            <button
+              type="button"
+              className="block w-full p-2 text-start font-medium"
+              onMouseDown={(event) => {
+                event.preventDefault();
+                addGame(trimmedSearch);
+              }}
+            >
+              Ajouter « {trimmedSearch} »
+            </button>
+          )}
         </div>
       )}
       <div className="mt-2 flex flex-wrap gap-2">

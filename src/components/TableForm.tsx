@@ -97,7 +97,8 @@ export default function TableForm({
 
   useEffect(() => {
     const currentGame = getValues("game");
-    if (currentGame && getGameCategory(currentGame) !== category) {
+    const currentGameCategory = currentGame ? getGameCategory(currentGame) : undefined;
+    if (currentGameCategory && currentGameCategory !== category) {
       setValue("game", "");
     }
   }, [category, getValues, setValue]);
@@ -206,20 +207,22 @@ export default function TableForm({
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Jeu <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Choisir un jeu" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {availableGames.map((game) => (
-                      <SelectItem key={game.name} value={game.name}>
-                        {game.name}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                <FormControl>
+                  <Input
+                    {...field}
+                    value={field.value ?? ""}
+                    list="table-games"
+                    placeholder="Choisir ou saisir un jeu"
+                  />
+                </FormControl>
+                <datalist id="table-games">
+                  {availableGames.map((game) => (
+                    <option key={game.name} value={game.name} />
+                  ))}
+                </datalist>
+                <p className="text-sm text-muted-foreground">
+                  Choisissez un jeu de la liste ou saisissez-en un nouveau.
+                </p>
                 <FormMessage />
               </FormItem>
             )}
