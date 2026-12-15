@@ -339,7 +339,7 @@ export default function TableForm({
           />
         </div>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           <FormField
             control={control}
             name="maxPlayers"
@@ -391,7 +391,9 @@ export default function TableForm({
               </FormItem>
             )}
           />
+        </div>
 
+        <div className="grid gap-5 md:grid-cols-3">
           <FormField
             control={control}
             name="price"
