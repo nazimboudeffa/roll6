@@ -85,10 +85,12 @@ export default function TableListItem({ table }: Readonly<TableListItemProps>) {
             {playersCount}/{table.maxPlayers} joueurs
           </span>
         </div>
-        <div className="flex items-center gap-2">
-          <Coins size={16} className="text-primary" />
-          <span>{(table.price ?? 0) > 0 ? `${table.price} € / joueur` : "Gratuit"}</span>
-        </div>
+        {(table.price ?? 0) > 0 && (
+          <div className="flex items-center gap-2">
+            <Coins size={16} className="text-primary" />
+            <span>{table.price} € / joueur</span>
+          </div>
+        )}
         <div className="flex items-center gap-2">
           <Dices size={16} className="text-primary" />
           <span>{table.level}</span>

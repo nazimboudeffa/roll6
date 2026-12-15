@@ -221,12 +221,12 @@ export default function TablePage({ slug }: TablePageProps) {
               {!isFull && ` · ${seatsLeft} place${seatsLeft > 1 ? "s" : ""} restante${seatsLeft > 1 ? "s" : ""}`}
             </span>
           </div>
-          <div className="flex items-center gap-2">
-            <Coins size={18} className="text-primary" />
-            <span>
-              {(table.price ?? 0) > 0 ? `${formatMoney(table.price ?? 0)} / joueur` : "Gratuit"}
-            </span>
-          </div>
+          {(table.price ?? 0) > 0 && (
+            <div className="flex items-center gap-2">
+              <Coins size={18} className="text-primary" />
+              <span>{formatMoney(table.price ?? 0)} / joueur</span>
+            </div>
+          )}
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-6">
