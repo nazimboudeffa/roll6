@@ -224,7 +224,7 @@ export default function TablePage({ slug }: TablePageProps) {
           <div className="flex items-center gap-2">
             <Coins size={18} className="text-primary" />
             <span>
-              {table.price > 0 ? `${formatMoney(table.price)} / joueur` : "Gratuit"}
+              {(table.price ?? 0) > 0 ? `${formatMoney(table.price ?? 0)} / joueur` : "Gratuit"}
             </span>
           </div>
         </div>

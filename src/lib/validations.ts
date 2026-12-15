@@ -52,8 +52,14 @@ export const createTableSchema = z.object({
     z.number().int().min(1, "Il faut au moins une place").max(50),
   ),
   level: z.enum(["Tous niveaux", "Débutant", "Intermédiaire", "Expert"]),
-  price: numberFromForm(0).pipe(
-    z.number().int().min(0, "Le prix ne peut pas être négatif").max(9999),
+  price: z.preprocess(
+    (val) => (val === "" || val === undefined || val === null ? undefined : Number(val)),
+    z
+      .number()
+      .int()
+      .min(0, "Le prix ne peut pas être négatif")
+      .max(9999)
+      .optional(),
   ),
   contactUrl: z
     .union([z.string().url("Doit être une URL valide"), z.literal("")])

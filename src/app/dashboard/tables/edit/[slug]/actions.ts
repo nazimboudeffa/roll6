@@ -60,7 +60,7 @@ export async function updateTable(formData: FormData) {
           isPrivate: data.isPrivate,
           maxPlayers: data.maxPlayers,
           level: data.level,
-          price: data.price,
+          price: data.price ?? 0,
           contactUrl: data.contactUrl || undefined,
           pollUrl: data.pollUrl || undefined,
           status: data.status,

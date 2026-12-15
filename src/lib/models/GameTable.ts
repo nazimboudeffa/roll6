@@ -23,7 +23,7 @@ export interface GameTableDocument {
   maxPlayers: number;
   players: Types.ObjectId[];
   level: TableLevel;
-  price: number;
+  price?: number;
   contactUrl?: string;
   pollUrl?: string;
   status: TableStatus;

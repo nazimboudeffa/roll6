@@ -87,7 +87,7 @@ export default function TableListItem({ table }: Readonly<TableListItemProps>) {
         </div>
         <div className="flex items-center gap-2">
           <Coins size={16} className="text-primary" />
-          <span>{table.price > 0 ? `${table.price} € / joueur` : "Gratuit"}</span>
+          <span>{(table.price ?? 0) > 0 ? `${table.price} € / joueur` : "Gratuit"}</span>
         </div>
         <div className="flex items-center gap-2">
           <Dices size={16} className="text-primary" />

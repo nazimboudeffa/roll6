@@ -54,7 +54,7 @@ const baseDefaultValues: CreateTableValues = {
   isPrivate: false,
   maxPlayers: 4,
   level: "Tous niveaux",
-  price: 0,
+  price: undefined,
   contactUrl: "",
   pollUrl: "",
   status: "open",
@@ -127,7 +127,9 @@ export default function TableForm({
     formData.append("isPrivate", String(values.isPrivate));
     formData.append("maxPlayers", String(values.maxPlayers));
     formData.append("level", values.level);
-    formData.append("price", String(values.price));
+    if (values.price !== undefined) {
+      formData.append("price", String(values.price));
+    }
     formData.append("contactUrl", values.contactUrl ?? "");
     formData.append("pollUrl", values.pollUrl ?? "");
     formData.append("status", values.status);
@@ -395,22 +397,26 @@ export default function TableForm({
             name="price"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Prix par joueur (€) <span className="font-normal text-muted-foreground">(obligatoire)</span></FormLabel>
+                <FormLabel>Prix par joueur (€) <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
                 <FormControl>
                   <Input
                     {...field}
                     type="number"
                     min={0}
-                    value={field.value ?? 0}
+                    placeholder="Gratuit"
+                    value={field.value ?? ""}
                     onChange={(event) =>
                       field.onChange(
                         event.target.value === ""
-                          ? ""
+                          ? undefined
                           : Number(event.target.value),
                       )
                     }
                   />
                 </FormControl>
+                <p className="text-sm text-muted-foreground">
+                  Roll6 n&apos;encourage pas à faire payer les tables.
+                </p>
                 <FormMessage />
               </FormItem>
             )}

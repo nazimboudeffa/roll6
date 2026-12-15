@@ -70,7 +70,7 @@ export default function EditTablePage() {
           isPrivate: Boolean(data.table.isPrivate),
           maxPlayers: data.table.maxPlayers,
           level: data.table.level,
-          price: data.table.price ?? 0,
+          price: data.table.price && data.table.price > 0 ? data.table.price : undefined,
           contactUrl: data.table.contactUrl ?? "",
           pollUrl: data.table.pollUrl ?? "",
           status: data.table.status,
