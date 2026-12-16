@@ -8,6 +8,7 @@ interface Profile {
   favoriteGames: string[];
   experience: "Débutant" | "Intermédiaire" | "Expert";
   image?: string;
+  isAdmin?: boolean;
 }
 
 export default Profile;

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { Button } from "./ui/button";
@@ -23,6 +23,7 @@ export default function Navbar() {
 
   const [avatar, setAvatar] = useState<string | null>(getAvatarSource(null));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     if (session) {
@@ -44,6 +45,15 @@ export default function Navbar() {
         .catch((error) => {
           console.error("Error fetching avatar:", error);
         });
+
+      fetch("/api/admin/me", { cache: "no-store" })
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (data?.authorized) setIsAdmin(true);
+        })
+        .catch(() => {});
+    } else {
+      setIsAdmin(false);
     }
   }, [session]);
 
@@ -163,6 +173,14 @@ export default function Navbar() {
                 >
                   Profil
                 </DropdownMenuItem>
+                {isAdmin && (
+                  <DropdownMenuItem
+                    className="cursor-pointer"
+                    onClick={() => router.push("/dashboard/admin")}
+                  >
+                    Administration
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem

@@ -35,6 +35,10 @@ const profileSchema = new Schema(
     image: {
       type: String,
     },
+    isAdmin: {
+      type: Boolean,
+      default: false,
+    },
   },
   { timestamps: true },
 );
