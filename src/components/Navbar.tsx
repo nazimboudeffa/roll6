@@ -23,8 +23,12 @@ export default function Navbar() {
 
   const [avatar, setAvatar] = useState<string | null>(getAvatarSource(null));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [adminSession, setAdminSession] = useState<typeof session>(null);
+  const isSuperAdmin = !!session && adminSession === session;
 
   useEffect(() => {
+    let cancelled = false;
+
     if (session) {
       fetch("/api/dashboard/avatar", {
         method: "GET",
@@ -48,14 +52,14 @@ export default function Navbar() {
       fetch("/api/admin/me", { cache: "no-store" })
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
-          if (data?.authorized) setIsAdmin(true);
-          if (data?.isSuperAdmin) setIsSuperAdmin(true);
+          if (!cancelled) setAdminSession(data?.isSuperAdmin ? session : null);
         })
         .catch(() => {});
-    } else {
-      setIsAdmin(false);
-      setIsSuperAdmin(false);
     }
+
+    return () => {
+      cancelled = true;
+    };
   }, [session]);
 
   const publicNavLinks = [
@@ -174,6 +178,14 @@ export default function Navbar() {
                 >
                   Profil
                 </DropdownMenuItem>
+                {isSuperAdmin && (
+                  <DropdownMenuItem
+                    className="cursor-pointer"
+                    onClick={() => router.push("/dashboard/admin/users")}
+                  >
+                    Rôle Super-Admin
+                  </DropdownMenuItem>
+                )}
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuItem
