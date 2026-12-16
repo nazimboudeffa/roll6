@@ -141,8 +141,8 @@ export default function AdminUsersPage() {
             Gestion des administrateurs
           </h1>
           <p className="mt-1 text-muted-foreground">
-            Donnez ou retirez l&apos;accès admin à un utilisateur. Le super-admin est défini par{" "}
-            <code className="rounded bg-gray-200 px-1">SUPER_ADMIN_EMAIL</code>.
+            Donnez ou retirez l&apos;accès admin à un utilisateur. Les super-admins sont définis par{" "}
+            <code className="rounded bg-gray-200 px-1">SUPER_ADMIN_EMAIL</code> (plusieurs emails séparés par des virgules).
           </p>
         </div>
         <Link href="/dashboard/admin" className="inline-flex items-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
