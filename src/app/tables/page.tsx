@@ -71,13 +71,13 @@ export default function Tables() {
   }, [filterValues, page]);
 
   return (
-    <main className="m-auto my-10 max-w-6xl space-y-8 px-3">
+    <main className="page-shell max-w-6xl space-y-8">
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-3 text-center sm:text-left">
-          <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
+        <div className="page-header text-center sm:text-left">
+          <h1 className="page-title">
             {getTitle(filterValues)}
           </h1>
-          <p className="text-muted-foreground">
+          <p className="page-description">
             Trouvez votre prochaine partie de jeu de rôle ou de société.
           </p>
         </div>

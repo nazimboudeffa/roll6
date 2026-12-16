@@ -33,17 +33,17 @@ export default function NewTablePage() {
   }
 
   return (
-    <main className="m-auto my-10 max-w-4xl space-y-10 px-3">
-      <div className="space-y-3 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
+    <main className="page-shell max-w-4xl space-y-8">
+      <div className="page-header text-center">
+        <h1 className="page-title">
           Proposer une table
         </h1>
-        <p className="text-muted-foreground">
+        <p className="page-description">
           Choisissez un jeu, une date et un lieu. Les joueurs pourront réserver
           leur place directement.
         </p>
       </div>
-      <div className="rounded-lg border p-4 md:p-6">
+      <div className="page-card">
         <TableForm
           defaultValues={defaultValues}
           submitLabel="Publier la table"

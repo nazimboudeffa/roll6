@@ -1,18 +1,26 @@
 export default function TOS() {
   return (
-    <main className="m-auto my-10 max-w-5xl space-y-5 px-3 text-center">
-      <h1 className="font-bold">Conditions d&apos;utilisation</h1>
-      <p>Ce logiciel n&apos;offre aucune garantie.</p>
-      <p>Les données peuvent disparaître d&apos;un jour à l&apos;autre.</p>
-      <p>
-        En raison de l&apos;architecture, les comptes ne peuvent pas être
-        supprimés.
-      </p>
-      <p>
-        Nous ne sommes pas responsables de ce qui peut se produire entre les
-        utilisateurs.
-      </p>
-      <p>En utilisant ce logiciel, vous acceptez ces conditions.</p>
+    <main className="page-shell max-w-3xl">
+      <section className="page-card space-y-4">
+        <h1 className="page-title">Conditions d&apos;utilisation</h1>
+        <p className="leading-7 text-muted-foreground">
+          Ce logiciel n&apos;offre aucune garantie.
+        </p>
+        <p className="leading-7 text-muted-foreground">
+          Les données peuvent disparaître d&apos;un jour à l&apos;autre.
+        </p>
+        <p className="leading-7 text-muted-foreground">
+          En raison de l&apos;architecture, les comptes ne peuvent pas être
+          supprimés.
+        </p>
+        <p className="leading-7 text-muted-foreground">
+          Nous ne sommes pas responsables de ce qui peut se produire entre les
+          utilisateurs.
+        </p>
+        <p className="leading-7 text-muted-foreground">
+          En utilisant ce logiciel, vous acceptez ces conditions.
+        </p>
+      </section>
     </main>
   );
 }

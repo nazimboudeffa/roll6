@@ -217,15 +217,15 @@ export default function AdminTablesPage() {
   }, [tables]);
 
   if (status === "loading" || accessLoading) {
-    return <div className="container mx-auto px-4 py-8"><p className="text-muted-foreground">Chargement...</p></div>;
+    return <div className="page-shell max-w-6xl"><p className="text-muted-foreground">Chargement...</p></div>;
   }
   if (!session) return null;
   if (!authorized) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-xl rounded-lg border bg-white p-6 shadow-sm">
+      <div className="page-shell max-w-6xl">
+        <div className="page-card max-w-xl">
           <h1 className="mb-2 text-2xl font-bold">Accès refusé</h1>
-          <p className="text-gray-600">Cette page est réservée aux administrateurs.</p>
+          <p className="text-muted-foreground">Cette page est réservée aux administrateurs.</p>
           <Button className="mt-4" onClick={() => router.push("/dashboard")}>Retour au tableau de bord</Button>
         </div>
       </div>
@@ -233,11 +233,11 @@ export default function AdminTablesPage() {
   }
 
   return (
-    <main className="m-auto my-10 max-w-6xl space-y-8 px-3">
+    <main className="page-shell max-w-6xl space-y-8">
       <header className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-3 text-center sm:text-left">
-          <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">Export des tables</h1>
-          <p className="text-muted-foreground">
+        <div className="page-header text-center sm:text-left">
+          <h1 className="page-title">Export des tables</h1>
+          <p className="page-description">
             Filtrez les tables et exportez les résultats au format Excel.
           </p>
         </div>
@@ -253,7 +253,7 @@ export default function AdminTablesPage() {
       </header>
 
       <div className="flex flex-col items-start gap-6 md:flex-row">
-        <aside className="w-full shrink-0 rounded-lg border bg-background p-4 md:w-[280px]">
+        <aside className="page-card w-full shrink-0 md:w-[280px]">
           <div>
             <div className="mb-5 flex items-center justify-between">
               <h2 className="flex items-center gap-2 text-lg font-semibold">
@@ -380,7 +380,7 @@ export default function AdminTablesPage() {
 
           {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
-          <div className="overflow-hidden rounded-lg border bg-background">
+          <div className="overflow-hidden rounded-xl border bg-background">
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <thead className="border-b bg-muted/50">

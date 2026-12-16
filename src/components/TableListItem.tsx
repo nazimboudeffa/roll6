@@ -40,7 +40,7 @@ export default function TableListItem({ table }: Readonly<TableListItemProps>) {
   return (
     <article
       id={table._id?.toString()}
-      className="relative flex flex-col gap-4 rounded-xl border border-muted bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
+      className="page-card relative flex flex-col gap-4 transition-shadow duration-200 hover:shadow-md"
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">

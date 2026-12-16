@@ -38,15 +38,15 @@ function Dashboard() {
   if (!session) return null;
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <main className="page-shell max-w-6xl">
       <header className="mb-8">
-        <h1 className="text-3xl font-bold">Tableau de bord</h1>
+        <h1 className="page-title">Tableau de bord</h1>
       </header>
 
       {isAdmin && (
-        <div className="mb-8 rounded-lg border border-blue-200 bg-blue-50 p-6 shadow-md">
+        <section className="page-card mb-8">
           <h2 className="mb-3 text-2xl font-semibold">Administration</h2>
-          <p className="mb-5 text-gray-700">
+          <p className="mb-5 text-muted-foreground">
             Gérez les aspects administratifs de la plateforme.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -58,12 +58,12 @@ function Dashboard() {
               Dashboard admin
             </Button>
           </div>
-        </div>
+        </section>
       )}
 
-      <div className="mb-8 rounded-lg border bg-slate-50 p-6 shadow-md">
+      <section className="page-card mb-8">
         <h2 className="mb-3 text-2xl font-semibold">Proposer une table</h2>
-        <p className="mb-5 text-gray-600">
+        <p className="mb-5 text-muted-foreground">
           Créez une nouvelle table, choisissez votre jeu et ouvrez les
           inscriptions aux joueurs.
         </p>
@@ -73,20 +73,20 @@ function Dashboard() {
         >
           Proposer une table
         </Button>
-      </div>
+      </section>
 
-      <div className="mb-8 rounded-lg border bg-slate-50 shadow-md">
-        <h2 className="mb-3 p-6 pb-0 text-2xl font-semibold">Mes tables</h2>
+      <section className="page-card mb-8">
+        <h2 className="mb-4 text-2xl font-semibold">Mes tables</h2>
         <MyTables />
-      </div>
+      </section>
 
-      <div className="mb-8 rounded-lg border bg-slate-50 shadow-md">
-        <h2 className="mb-3 p-6 pb-0 text-2xl font-semibold">
+      <section className="page-card mb-8">
+        <h2 className="mb-4 text-2xl font-semibold">
           Mes inscriptions
         </h2>
         <RegisteredTables />
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }
 

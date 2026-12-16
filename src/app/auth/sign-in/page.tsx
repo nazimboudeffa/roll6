@@ -33,13 +33,11 @@ export default function SignIn() {
   }
 
   return (
-    <div className="flex h-screen w-screen flex-col items-center justify-center">
-      <div className="mx-auto flex w-full flex-col justify-center space-y-6">
-        <div className="flex flex-col space-y-2 text-center">
-          <h1 className="text-2xl font-semibold tracking-tight">
-            Connexion
-          </h1>
-          <p className="text-sm text-muted-foreground">
+    <main className="page-shell flex min-h-[60vh] max-w-lg items-center justify-center">
+      <section className="page-card w-full space-y-6">
+        <div className="page-header text-center">
+          <h1 className="page-title">Connexion</h1>
+          <p className="page-description text-sm">
             En vous connectant, vous acceptez nos{" "}
             <Link href="/tos">
               <u>Conditions d&apos;utilisation</u>
@@ -57,7 +55,7 @@ export default function SignIn() {
           </p>
         )}
         <UserAuthFormSignIn callbackUrl={callbackUrl} />
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

@@ -139,7 +139,7 @@ export default function TablePage({ slug }: TablePageProps) {
 
   return (
     <section className="w-full grow space-y-8">
-      <div className="rounded-2xl border bg-white p-6 shadow-sm md:p-8">
+      <div className="page-card md:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -309,14 +309,14 @@ export default function TablePage({ slug }: TablePageProps) {
       </div>
 
       <div className="grid gap-8 lg:grid-cols-[1fr_280px]">
-        <div className="rounded-2xl border bg-white p-6 shadow-sm md:p-8">
+        <div className="page-card md:p-8">
           <h2 className="mb-4 text-xl font-semibold">À propos de la table</h2>
           <div className="prose max-w-none text-slate-700">
             <Markdown>{table.description}</Markdown>
           </div>
         </div>
 
-        <aside className="h-fit rounded-2xl border bg-white p-6 shadow-sm">
+        <aside className="page-card h-fit">
           <h2 className="mb-4 flex items-center gap-2 text-lg font-semibold">
             <UserRound size={18} />
             Joueurs inscrits

@@ -86,7 +86,7 @@ export default function TableFilterSidebar({
   }
 
   return (
-    <aside className="mb-4 h-fit w-full rounded-lg border bg-background p-4 md:sticky md:top-4 md:mb-0 md:w-[280px]">
+    <aside className="mb-4 h-fit w-full rounded-2xl border bg-background p-4 shadow-sm md:sticky md:top-4 md:mb-0 md:w-[280px]">
       <form onSubmit={onSubmit}>
         <div className="space-y-4">
           <div className="flex flex-col gap-2">

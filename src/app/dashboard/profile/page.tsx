@@ -163,17 +163,17 @@ export default function ProfileForm() {
   }
 
   return (
-    <main className="m-auto my-10 max-w-4xl space-y-10 px-3">
-      <div className="space-y-3 text-center">
-        <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">
+    <main className="page-shell max-w-4xl space-y-8">
+      <div className="page-header text-center">
+        <h1 className="page-title">
           Mon profil
         </h1>
-        <p className="text-muted-foreground">
+        <p className="page-description">
           Présentez-vous et indiquez vos jeux préférés pour que les autres
           joueurs puissent vous découvrir.
         </p>
       </div>
-      <div className="rounded-lg border p-4 md:p-6">
+      <div className="page-card">
         <Form {...form}>
           <form
             className="space-y-4"

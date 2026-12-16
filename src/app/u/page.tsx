@@ -37,14 +37,14 @@ export default function ProfilesListPage() {
       });
   }, []);
 
-  if (loading) return <div className="p-4 text-center">Chargement des profils...</div>;
-  if (error) return <div className="p-4 text-center text-red-600">{error}</div>;
+  if (loading) return <div className="page-shell max-w-5xl text-center text-muted-foreground">Chargement des profils...</div>;
+  if (error) return <div className="page-shell max-w-5xl text-center text-destructive">{error}</div>;
 
   return (
-    <main className="mx-auto my-10 max-w-5xl px-4">
-      <div className="mb-8 space-y-3 text-center">
-        <h1 className="text-3xl font-bold">La communauté</h1>
-        <p className="text-muted-foreground">
+    <main className="page-shell max-w-5xl">
+      <div className="page-header mb-8 text-center">
+        <h1 className="page-title">La communauté</h1>
+        <p className="page-description">
           Découvrez les joueurs et les meneurs de jeu inscrits sur Roll6.
         </p>
       </div>
@@ -59,7 +59,7 @@ export default function ProfilesListPage() {
             key={profile._id ?? profile.username}
             href={`/u/${profile.username}`}
           >
-            <div className="h-full rounded-2xl border p-8 text-center shadow-lg transition-shadow hover:shadow-xl">
+            <div className="page-card h-full text-center transition-shadow hover:shadow-md">
               <Image
                 src={getAvatarSource(profile?.image ?? null)}
                 alt={`${profile?.name}'s avatar`}
@@ -67,12 +67,12 @@ export default function ProfilesListPage() {
                 height={100}
                 className="mx-auto mb-4 h-24 w-24 rounded-full object-cover"
               />
-              <h1 className="text-xl font-semibold text-slate-800">
+              <h2 className="text-xl font-semibold text-slate-900">
                 {truncateText(profile?.name, 20)}
-              </h1>
-              <h2 className="mb-4 font-semibold text-slate-500">
-                {profile?.experience ?? "Débutant"}
               </h2>
+              <p className="mb-4 font-semibold text-muted-foreground">
+                {profile?.experience ?? "Débutant"}
+              </p>
               <div className="flex flex-col gap-1">
                 {profile?.favoriteGames && profile.favoriteGames.length > 0 && (
                   <>

@@ -117,13 +117,13 @@ export default function AdminUsersPage() {
   }
 
   if (status === "loading" || accessLoading) {
-    return <div className="container mx-auto px-4 py-8"><p className="text-muted-foreground">Chargement...</p></div>;
+    return <div className="page-shell max-w-6xl"><p className="text-muted-foreground">Chargement...</p></div>;
   }
   if (!session) return null;
   if (!authorized) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <div className="max-w-xl rounded-lg border bg-white p-6 shadow-sm">
+      <div className="page-shell max-w-6xl">
+        <div className="page-card max-w-xl">
           <h1 className="mb-2 text-2xl font-bold">Accès refusé</h1>
           <p className="text-gray-600">Cette page est réservée au super-admin.</p>
           <Button className="mt-4" onClick={() => router.push("/dashboard")}>Retour au tableau de bord</Button>
@@ -133,14 +133,14 @@ export default function AdminUsersPage() {
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <main className="page-shell max-w-6xl">
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-2 text-3xl font-bold">
+          <h1 className="page-title flex items-center gap-2">
             <Shield className="h-7 w-7 text-blue-600" />
             Gestion des administrateurs
           </h1>
-          <p className="mt-1 text-muted-foreground">
+          <p className="page-description mt-1">
             Donnez ou retirez l&apos;accès admin à un utilisateur. Les super-admins sont définis par{" "}
             <code className="rounded bg-gray-200 px-1">SUPER_ADMIN_EMAIL</code> (plusieurs emails séparés par des virgules).
           </p>
@@ -150,7 +150,7 @@ export default function AdminUsersPage() {
         </Link>
       </div>
 
-      <div className="rounded-lg border bg-slate-50 p-6 shadow-md">
+      <section className="page-card">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <h2 className="flex items-center gap-2 text-xl font-semibold">
             <Users className="h-5 w-5" />
@@ -232,7 +232,7 @@ export default function AdminUsersPage() {
             </tbody>
           </table>
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

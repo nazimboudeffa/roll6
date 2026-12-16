@@ -47,11 +47,11 @@ export default function AdminPage() {
   }, [session]);
 
   return (
-    <main className="m-auto my-10 max-w-6xl space-y-8 px-3">
+    <main className="page-shell max-w-6xl space-y-8">
       <header className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="space-y-3 text-center sm:text-left">
-          <h1 className="text-4xl font-extrabold tracking-tight lg:text-5xl">Dashboard Admin</h1>
-          <p className="text-muted-foreground">
+        <div className="page-header text-center sm:text-left">
+          <h1 className="page-title">Dashboard Admin</h1>
+          <p className="page-description">
             Vue d&apos;ensemble de la communauté Roll6.
           </p>
         </div>
@@ -62,7 +62,7 @@ export default function AdminPage() {
         </div>
       </header>
 
-      <section aria-labelledby="site-stats-title" className="rounded-lg border bg-slate-50 p-6 shadow-md">
+      <section aria-labelledby="site-stats-title" className="page-card">
         <h2 id="site-stats-title" className="mb-4 text-2xl font-semibold">
           Statistiques du site
         </h2>
@@ -79,7 +79,7 @@ export default function AdminPage() {
               { label: "Tables à venir", value: stats?.upcomingTables },
               { label: "Inscriptions", value: stats?.registrations },
             ].map(({ label, value }) => (
-              <div key={label} className="rounded-lg border bg-white p-5 shadow-sm">
+              <div key={label} className="rounded-xl border bg-background p-5">
                 <p className="text-sm text-muted-foreground">{label}</p>
                 <p className="mt-2 text-3xl font-bold" aria-live="polite">
                   {value === undefined ? "…" : value.toLocaleString("fr-FR")}

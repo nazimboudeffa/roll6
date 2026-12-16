@@ -1,12 +1,16 @@
 export default function PrivacyPolicy() {
   return (
-    <main className="m-auto my-10 max-w-5xl space-y-5 px-3 text-center">
-      <h1 className="font-bold">Politique de confidentialité</h1>
-      <p>Votre vie privée nous tient à cœur.</p>
-      <p>
-        Nous ne collectons que les informations nécessaires au fonctionnement du
-        site.
-      </p>
+    <main className="page-shell max-w-3xl">
+      <section className="page-card space-y-4">
+        <h1 className="page-title">Politique de confidentialité</h1>
+        <p className="leading-7 text-muted-foreground">
+          Votre vie privée nous tient à cœur.
+        </p>
+        <p className="leading-7 text-muted-foreground">
+          Nous ne collectons que les informations nécessaires au fonctionnement
+          du site.
+        </p>
+      </section>
     </main>
   );
 }
