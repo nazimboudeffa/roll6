@@ -181,7 +181,7 @@ export default function Navbar() {
                 {isSuperAdmin && (
                   <DropdownMenuItem
                     className="cursor-pointer"
-                    onClick={() => router.push("/dashboard/admin/users")}
+                    onClick={() => router.push("/dashboard/super-admin")}
                   >
                     Rôle Super-Admin
                   </DropdownMenuItem>
