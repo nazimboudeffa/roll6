@@ -8,7 +8,6 @@ import {
   CalendarCheck2,
   CalendarDays,
   Clock,
-  Coins,
   Dices,
   ExternalLink,
   Loader2,
@@ -21,7 +20,6 @@ import { toast } from "sonner";
 import GameTable from "@/lib/types/table";
 import {
   formatDuration,
-  formatMoney,
   formatTableDate,
 } from "@/lib/helpers";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -221,12 +219,7 @@ export default function TablePage({ slug }: TablePageProps) {
               {!isFull && ` · ${seatsLeft} place${seatsLeft > 1 ? "s" : ""} restante${seatsLeft > 1 ? "s" : ""}`}
             </span>
           </div>
-          {(table.price ?? 0) > 0 && (
-            <div className="flex items-center gap-2">
-              <Coins size={18} className="text-primary" />
-              <span>{formatMoney(table.price ?? 0)} / joueur</span>
-            </div>
-          )}
+
         </div>
 
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t pt-6">

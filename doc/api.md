@@ -106,7 +106,6 @@ Recherche paginée des tables. Les tables passées sont exclues par défaut.
       "maxPlayers": 5,
       "players": ["674e..."],
       "level": "Tous niveaux",
-      "price": 0,
       "status": "open",
       "createdAt": "2026-12-01T10:00:00.000Z",
       "updatedAt": "2026-12-01T10:00:00.000Z"
@@ -542,13 +541,13 @@ Voir la [configuration d'authentification](./architecture.md#8-authentification-
 ### 6.1 `createTable(formData)`
 
 **Fichier :** `src/app/tables/new/actions.ts`  
-**Entrée :** `FormData` avec les champs de `createTableSchema` (`title`, `category`, `game`, `description`, `duration`, `location`, `isOnline`, `maxPlayers`, `level`, `status` ; `date`, `price`, `contactUrl`, `pollUrl` et `isPrivate` sont optionnels).  
+**Entrée :** `FormData` avec les champs de `createTableSchema` (`title`, `category`, `game`, `description`, `duration`, `location`, `isOnline`, `maxPlayers`, `level`, `status` ; `date`, `contactUrl`, `pollUrl` et `isPrivate` sont optionnels).  
 **Comportement :**
 
 1. `auth()` obligatoire ;
 2. `connectDB()` ;
 3. validation Zod ;
-4. cohérence jeu/catégorie ;
+4. cohérence jeu/catégorie (uniquement pour un jeu connu) ;
 5. validation de la date si elle est fournie ;
 6. création avec `userId`, `slug`, `players: []`.
 

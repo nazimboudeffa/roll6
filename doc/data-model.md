@@ -131,7 +131,6 @@ Aucun profil n'est créé automatiquement à l'inscription. Le premier enregistr
 | `maxPlayers` | `number` | ✅ | — | Nombre maximum de joueurs (`min: 2`, défaut formulaire `5`) |
 | `players` | `ObjectId[]` (ref `User`) | ❌ | `[]` | Joueurs inscrits |
 | `level` | `"Tous niveaux" \| "Débutant" \| "Intermédiaire" \| "Expert"` | ❌ | `"Tous niveaux"` | Niveau attendu |
-| `price` | `number` | ❌ | `0` | Prix par joueur en euros (`min: 0`) |
 | `contactUrl` | `string` | ❌ | — | Lien de contact externe (Discord, formulaire…) |
 | `status` | `"open" \| "closed" \| "draft"` | ❌ | `"draft"` | Statut des inscriptions |
 | `createdAt` | `Date` | auto | — | Création (timestamps) |

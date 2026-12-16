@@ -23,7 +23,6 @@ export interface GameTableDocument {
   maxPlayers: number;
   players: Types.ObjectId[];
   level: TableLevel;
-  price?: number;
   contactUrl?: string;
   pollUrl?: string;
   status: TableStatus;
@@ -94,11 +93,7 @@ const gameTableSchema = new Schema(
       enum: tableLevels,
       default: "Tous niveaux",
     },
-    price: {
-      type: Number,
-      min: 0,
-      default: 0,
-    },
+
     contactUrl: {
       type: String,
       required: false,

@@ -33,7 +33,6 @@ interface GameTable {
   playerProfiles?: TablePlayerProfile[];
   host?: TableHostProfile;
   level: TableLevel;
-  price?: number;
   contactUrl?: string;
   pollUrl?: string;
   status: TableStatus;
