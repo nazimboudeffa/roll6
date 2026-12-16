@@ -24,6 +24,7 @@ export default function Navbar() {
   const [avatar, setAvatar] = useState<string | null>(getAvatarSource(null));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
 
   useEffect(() => {
     if (session) {
@@ -50,10 +51,12 @@ export default function Navbar() {
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
           if (data?.authorized) setIsAdmin(true);
+          if (data?.isSuperAdmin) setIsSuperAdmin(true);
         })
         .catch(() => {});
     } else {
       setIsAdmin(false);
+      setIsSuperAdmin(false);
     }
   }, [session]);
 
@@ -64,6 +67,8 @@ export default function Navbar() {
   const authenticatedNavLinks = [
     { href: "/tables", label: "Tables" },
     { href: "/u", label: "Communauté" },
+    ...(isAdmin ? [{ href: "/dashboard/admin", label: "Administration" }] : []),
+    ...(isSuperAdmin ? [{ href: "/dashboard/admin/users", label: "Rôles admin" }] : []),
   ];
 
   const renderNavLinks = (
@@ -179,6 +184,14 @@ export default function Navbar() {
                     onClick={() => router.push("/dashboard/admin")}
                   >
                     Administration
+                  </DropdownMenuItem>
+                )}
+                {isSuperAdmin && (
+                  <DropdownMenuItem
+                    className="cursor-pointer"
+                    onClick={() => router.push("/dashboard/admin/users")}
+                  >
+                    Rôles admin
                   </DropdownMenuItem>
                 )}
               </DropdownMenuGroup>

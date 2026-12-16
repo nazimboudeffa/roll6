@@ -11,6 +11,7 @@ function Dashboard() {
   const { data: session, status } = useSession();
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
+  const [isSuperAdmin, setIsSuperAdmin] = useState(false);
 
   useEffect(() => {
     if (status === "loading") return;
@@ -26,6 +27,7 @@ function Dashboard() {
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data?.authorized) setIsAdmin(true);
+        if (data?.isSuperAdmin) setIsSuperAdmin(true);
       })
       .catch(() => {});
   }, [session]);
@@ -55,15 +57,26 @@ function Dashboard() {
         <div className="mb-8 rounded-lg border border-blue-200 bg-blue-50 p-6 shadow-md">
           <h2 className="mb-3 text-2xl font-semibold">Administration</h2>
           <p className="mb-5 text-gray-700">
-            Exportez les tables en Excel et gérez les accès administrateur.
+            Exportez les tables en Excel (filtres + tableau), comme sur l&apos;espace admin.
           </p>
-          <Button
-            onClick={() => router.push("/dashboard/admin")}
-            className="px-6 py-3 text-base"
-            variant="outline"
-          >
-            Ouvrir l&apos;espace admin
-          </Button>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              onClick={() => router.push("/dashboard/admin")}
+              className="px-6 py-3 text-base"
+              variant="outline"
+            >
+              Ouvrir l&apos;export des tables
+            </Button>
+            {isSuperAdmin && (
+              <Button
+                onClick={() => router.push("/dashboard/admin/users")}
+                className="px-6 py-3 text-base"
+                variant="outline"
+              >
+                Gérer les rôles admin
+              </Button>
+            )}
+          </div>
         </div>
       )}
 

@@ -1,4 +1,4 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import { connectDB } from "@/lib/config-db";
 import { getAdminAccess } from "@/lib/admin-auth";
@@ -23,7 +23,7 @@ function getDb() {
 export async function GET() {
   const access = await getAdminAccess();
   if (!access.authorized || !access.isSuperAdmin) {
-    return NextResponse.json({ message: "Non autorisé" }, { status: 403 });
+    return NextResponse.json({ message: "Non autorisÃƒÆ’Ã‚Â©" }, { status: 403 });
   }
 
   try {
@@ -40,8 +40,10 @@ export async function GET() {
       .find({}, { projection: { userId: 1, username: 1, name: 1, isAdmin: 1 } })
       .toArray();
 
-    const profileByUserId = new Map<string, any>(
+    const profileByUserId = new Map<string, Record<string, unknown>>(
+
       profiles.map((p) => [String(p.userId), p]),
+
     );
 
     const result: ListedUser[] = users
@@ -76,7 +78,7 @@ export async function GET() {
 export async function POST(request: NextRequest) {
   const access = await getAdminAccess();
   if (!access.authorized || !access.isSuperAdmin) {
-    return NextResponse.json({ message: "Non autorisé" }, { status: 403 });
+    return NextResponse.json({ message: "Non autorisÃƒÆ’Ã‚Â©" }, { status: 403 });
   }
 
   try {
@@ -103,7 +105,7 @@ export async function POST(request: NextRequest) {
 
     if (!user) {
       return NextResponse.json(
-        { message: "Aucun utilisateur trouvé avec cet email." },
+        { message: "Aucun utilisateur trouvÃƒÆ’Ã‚Â© avec cet email." },
         { status: 404 },
       );
     }
@@ -121,7 +123,7 @@ export async function POST(request: NextRequest) {
           name: email.split("@")[0],
           bio: "",
           favoriteGames: [],
-          experience: "Débutant",
+          experience: "DÃƒÆ’Ã‚Â©butant",
           createdAt: now,
         },
       },
@@ -139,7 +141,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("POST /api/admin/users error", error);
     return NextResponse.json(
-      { message: "Erreur lors de la mise à jour." },
+      { message: "Erreur lors de la mise ÃƒÆ’Ã‚Â  jour." },
       { status: 500 },
     );
   }
