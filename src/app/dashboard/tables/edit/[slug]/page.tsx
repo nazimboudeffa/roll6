@@ -85,14 +85,14 @@ export default function EditTablePage() {
   }, [session, status, slug, router]);
 
   if (status === "loading" || loading) {
-    return <div className="p-4 text-center">Chargement de la table...</div>;
+    return <div className="page-shell text-center text-muted-foreground">Chargement de la table...</div>;
   }
 
   if (!session) return null;
 
   if (error || !initialValues) {
     return (
-      <div className="p-4 text-center text-red-600">
+      <div className="page-shell text-center text-destructive">
         {error ?? "Table introuvable"}
       </div>
     );
@@ -104,8 +104,8 @@ export default function EditTablePage() {
   }
 
   return (
-    <main className="page-shell max-w-4xl space-y-8">
-      <div className="page-header text-center">
+    <main className="page-shell space-y-8">
+      <div className="page-header">
         <h1 className="page-title">
           Modifier la table
         </h1>
@@ -113,7 +113,7 @@ export default function EditTablePage() {
           Mettez à jour les informations de votre table.
         </p>
       </div>
-      <div className="page-card">
+      <div className="page-card w-full">
         <TableForm
           defaultValues={initialValues}
           tableId={tableId}

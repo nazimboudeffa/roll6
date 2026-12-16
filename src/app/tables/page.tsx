@@ -71,9 +71,9 @@ export default function Tables() {
   }, [filterValues, page]);
 
   return (
-    <main className="page-shell max-w-6xl space-y-8">
+    <main className="page-shell space-y-8">
       <div className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="page-header text-center sm:text-left">
+        <div className="page-header">
           <h1 className="page-title">
             {getTitle(filterValues)}
           </h1>

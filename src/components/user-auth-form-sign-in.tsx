@@ -61,7 +61,7 @@ export function UserAuthFormSignIn({
   const busy = isLoading || isGoogleLoading;
 
   return (
-    <div className="grid gap-6 max-w-[400px] md:max-w-[500px] mx-auto">
+    <div className="grid w-full gap-6">
       <button
         type="button"
         className={buttonVariants({ variant: "outline" })}
@@ -104,14 +104,14 @@ export function UserAuthFormSignIn({
         </div>
       </div>
 
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form className="w-full" onSubmit={handleSubmit(onSubmit)}>
         <div className="grid gap-2">
           <div className="grid gap-1">
             <label className="sr-only" htmlFor="email">
               E-mail
             </label>
             <Input
-              className="input input-bordered w-full max-w-xs"
+              className="w-full"
               id="email"
               placeholder="vous@exemple.com"
               type="email"

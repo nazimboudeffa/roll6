@@ -8,7 +8,7 @@ export default async function Page({
   const { slug } = await params;
 
   return (
-    <main className="page-shell flex max-w-6xl flex-col items-center gap-5 md:flex-row md:items-start">
+    <main className="page-shell flex flex-col items-center gap-5 md:flex-row md:items-start">
       <TablePage slug={slug} />
     </main>
   );

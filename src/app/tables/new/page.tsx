@@ -33,8 +33,8 @@ export default function NewTablePage() {
   }
 
   return (
-    <main className="page-shell max-w-4xl space-y-8">
-      <div className="page-header text-center">
+    <main className="page-shell space-y-8">
+      <div className="page-header">
         <h1 className="page-title">
           Proposer une table
         </h1>
@@ -43,7 +43,7 @@ export default function NewTablePage() {
           leur place directement.
         </p>
       </div>
-      <div className="page-card">
+      <div className="page-card w-full">
         <TableForm
           defaultValues={defaultValues}
           submitLabel="Publier la table"

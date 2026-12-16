@@ -33,9 +33,9 @@ export default function SignIn() {
   }
 
   return (
-    <main className="page-shell flex min-h-[60vh] max-w-lg items-center justify-center">
-      <section className="page-card w-full space-y-6">
-        <div className="page-header text-center">
+    <main className="page-shell flex min-h-[60vh] items-center justify-center">
+      <section className="page-card w-full max-w-lg space-y-6">
+        <div className="page-header">
           <h1 className="page-title">Connexion</h1>
           <p className="page-description text-sm">
             En vous connectant, vous acceptez nos{" "}
@@ -50,7 +50,7 @@ export default function SignIn() {
           </p>
         </div>
         {errorMessage && (
-          <p className="mx-auto max-w-[400px] rounded-md border border-red-200 bg-red-50 px-3 py-2 text-center text-sm text-red-700">
+          <p className="w-full rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
             {errorMessage}
           </p>
         )}

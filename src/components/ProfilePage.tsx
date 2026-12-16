@@ -39,7 +39,7 @@ export default function ProfilePage({ username }: ProfilePageProps) {
   if (error) return <div className="p-4 text-center text-red-600">{error}</div>;
 
   return (
-    <section className="w-full max-w-3xl">
+    <section className="w-full">
       <div className="page-card sm:p-8">
         <div className="flex flex-col md:flex-row md:items-center md:gap-8">
           <Image

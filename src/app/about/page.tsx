@@ -4,8 +4,8 @@ import { Dices, Globe, Heart, Users, MessagesSquare } from "lucide-react";
 
 export default function About() {
   return (
-    <main className="page-shell max-w-4xl space-y-6">
-      <h1 className="page-title flex items-center justify-center text-center">
+    <main className="page-shell space-y-6">
+      <h1 className="page-title flex items-center gap-3">
         <Users className="mr-3 h-10 w-10 shrink-0 text-blue-500" /> À propos de Roll6
       </h1>
 

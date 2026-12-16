@@ -1,6 +1,6 @@
 export default function TOS() {
   return (
-    <main className="page-shell max-w-3xl">
+    <main className="page-shell">
       <section className="page-card space-y-4">
         <h1 className="page-title">Conditions d&apos;utilisation</h1>
         <p className="leading-7 text-muted-foreground">

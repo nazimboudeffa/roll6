@@ -37,12 +37,12 @@ export default function ProfilesListPage() {
       });
   }, []);
 
-  if (loading) return <div className="page-shell max-w-5xl text-center text-muted-foreground">Chargement des profils...</div>;
-  if (error) return <div className="page-shell max-w-5xl text-center text-destructive">{error}</div>;
+  if (loading) return <div className="page-shell text-center text-muted-foreground">Chargement des profils...</div>;
+  if (error) return <div className="page-shell text-center text-destructive">{error}</div>;
 
   return (
-    <main className="page-shell max-w-5xl">
-      <div className="page-header mb-8 text-center">
+    <main className="page-shell">
+      <div className="page-header mb-8">
         <h1 className="page-title">La communauté</h1>
         <p className="page-description">
           Découvrez les joueurs et les meneurs de jeu inscrits sur Roll6.

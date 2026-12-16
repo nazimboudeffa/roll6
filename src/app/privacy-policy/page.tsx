@@ -1,6 +1,6 @@
 export default function PrivacyPolicy() {
   return (
-    <main className="page-shell max-w-3xl">
+    <main className="page-shell">
       <section className="page-card space-y-4">
         <h1 className="page-title">Politique de confidentialité</h1>
         <p className="leading-7 text-muted-foreground">

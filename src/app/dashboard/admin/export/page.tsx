@@ -217,13 +217,13 @@ export default function AdminTablesPage() {
   }, [tables]);
 
   if (status === "loading" || accessLoading) {
-    return <div className="page-shell max-w-6xl"><p className="text-muted-foreground">Chargement...</p></div>;
+    return <div className="page-shell"><p className="text-muted-foreground">Chargement...</p></div>;
   }
   if (!session) return null;
   if (!authorized) {
     return (
-      <div className="page-shell max-w-6xl">
-        <div className="page-card max-w-xl">
+      <div className="page-shell">
+        <div className="page-card w-full">
           <h1 className="mb-2 text-2xl font-bold">Accès refusé</h1>
           <p className="text-muted-foreground">Cette page est réservée aux administrateurs.</p>
           <Button className="mt-4" onClick={() => router.push("/dashboard")}>Retour au tableau de bord</Button>
@@ -233,9 +233,9 @@ export default function AdminTablesPage() {
   }
 
   return (
-    <main className="page-shell max-w-6xl space-y-8">
+    <main className="page-shell space-y-8">
       <header className="flex flex-col items-center justify-between gap-4 sm:flex-row sm:items-end">
-        <div className="page-header text-center sm:text-left">
+        <div className="page-header">
           <h1 className="page-title">Export des tables</h1>
           <p className="page-description">
             Filtrez les tables et exportez les résultats au format Excel.

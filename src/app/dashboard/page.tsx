@@ -38,7 +38,7 @@ function Dashboard() {
   if (!session) return null;
 
   return (
-    <main className="page-shell max-w-6xl">
+    <main className="page-shell">
       <header className="mb-8">
         <h1 className="page-title">Tableau de bord</h1>
       </header>

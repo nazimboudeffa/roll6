@@ -163,8 +163,8 @@ export default function ProfileForm() {
   }
 
   return (
-    <main className="page-shell max-w-4xl space-y-8">
-      <div className="page-header text-center">
+    <main className="page-shell space-y-8">
+      <div className="page-header">
         <h1 className="page-title">
           Mon profil
         </h1>
@@ -173,10 +173,10 @@ export default function ProfileForm() {
           joueurs puissent vous découvrir.
         </p>
       </div>
-      <div className="page-card">
+      <div className="page-card w-full">
         <Form {...form}>
           <form
-            className="space-y-4"
+            className="w-full space-y-4"
             noValidate
             onSubmit={handleSubmit(onSubmit)}
           >

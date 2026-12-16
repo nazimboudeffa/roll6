@@ -149,7 +149,7 @@ export default function TableForm({
   return (
     <Form {...form}>
       <form
-        className="space-y-5"
+        className="w-full space-y-5"
         noValidate
         onSubmit={handleSubmit(submit)}
       >

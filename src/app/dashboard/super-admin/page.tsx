@@ -1,7 +1,6 @@
 ﻿"use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { RefreshCw, Shield, Users } from "lucide-react";
@@ -117,13 +116,13 @@ export default function AdminUsersPage() {
   }
 
   if (status === "loading" || accessLoading) {
-    return <div className="page-shell max-w-6xl"><p className="text-muted-foreground">Chargement...</p></div>;
+    return <div className="page-shell"><p className="text-muted-foreground">Chargement...</p></div>;
   }
   if (!session) return null;
   if (!authorized) {
     return (
-      <div className="page-shell max-w-6xl">
-        <div className="page-card max-w-xl">
+      <div className="page-shell">
+        <div className="page-card w-full">
           <h1 className="mb-2 text-2xl font-bold">Accès refusé</h1>
           <p className="text-gray-600">Cette page est réservée au super-admin.</p>
           <Button className="mt-4" onClick={() => router.push("/dashboard")}>Retour au tableau de bord</Button>
@@ -133,7 +132,7 @@ export default function AdminUsersPage() {
   }
 
   return (
-    <main className="page-shell max-w-6xl">
+    <main className="page-shell">
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="page-title flex items-center gap-2">
@@ -145,9 +144,6 @@ export default function AdminUsersPage() {
             <code className="rounded bg-gray-200 px-1">SUPER_ADMIN_EMAIL</code> (plusieurs emails séparés par des virgules).
           </p>
         </div>
-        <Link href="/dashboard/export" className="inline-flex items-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium hover:bg-accent hover:text-accent-foreground">
-          Retour à l&apos;export
-        </Link>
       </div>
 
       <section className="page-card">

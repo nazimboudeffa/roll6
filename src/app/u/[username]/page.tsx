@@ -9,7 +9,7 @@ export default async function Page({
     const username = (await params).username;    
 
     return (
-    <main className="page-shell flex max-w-5xl flex-col items-center gap-5 md:flex-row md:items-start">
+    <main className="page-shell flex flex-col items-center gap-5 md:flex-row md:items-start">
         <ProfilePage username={username} />
     </main>
     );

@@ -3,8 +3,8 @@ import { buttonVariants } from "@/components/ui/button";
 
 export default function Page() {
   return (
-    <main className="page-shell max-w-2xl">
-      <section className="page-card space-y-5 text-center">
+    <main className="page-shell">
+      <section className="page-card space-y-5">
         <h1 className="page-title">Table mise à jour</h1>
         <p className="page-description">
           Les modifications de votre table ont bien été enregistrées.

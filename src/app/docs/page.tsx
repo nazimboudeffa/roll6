@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Docs() {
   return (
-    <main className="page-shell max-w-3xl">
+    <main className="page-shell">
       <section className="page-card space-y-4">
         <h1 className="page-title">Documentation</h1>
         <p className="leading-7 text-muted-foreground">
