@@ -124,7 +124,7 @@ export default function AdminUsersPage() {
       <div className="page-shell">
         <div className="page-card w-full">
           <h1 className="mb-2 text-2xl font-bold">Accès refusé</h1>
-          <p className="text-gray-600">Cette page est réservée au super-admin.</p>
+          <p className="text-muted-foreground">Cette page est réservée au super-admin.</p>
           <Button className="mt-4" onClick={() => router.push("/dashboard")}>Retour au tableau de bord</Button>
         </div>
       </div>
@@ -136,12 +136,12 @@ export default function AdminUsersPage() {
       <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="page-title flex items-center gap-2">
-            <Shield className="h-7 w-7 text-blue-600" />
+            <Shield className="h-7 w-7 text-blue-600 dark:text-blue-400" />
             Gestion des administrateurs
           </h1>
           <p className="page-description mt-1">
             Donnez ou retirez l&apos;accès admin à un utilisateur. Les super-admins sont définis par{" "}
-            <code className="rounded bg-gray-200 px-1">SUPER_ADMIN_EMAIL</code> (plusieurs emails séparés par des virgules).
+            <code className="rounded bg-muted px-1 text-foreground">SUPER_ADMIN_EMAIL</code> (plusieurs emails séparés par des virgules).
           </p>
         </div>
       </div>
@@ -164,7 +164,7 @@ export default function AdminUsersPage() {
             value={newAdminEmail}
             onChange={(e) => setNewAdminEmail(e.target.value)}
             placeholder="email@exemple.com"
-            className="max-w-sm flex-1 rounded-md border border-gray-300 px-3 py-2 text-sm"
+            className="max-w-sm flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground"
           />
           <Button onClick={addAdminByEmail} disabled={!newAdminEmail.trim() || savingEmail !== null}>
             Ajouter un admin
@@ -172,14 +172,14 @@ export default function AdminUsersPage() {
         </div>
 
         {usersError && (
-          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <div className="mb-4 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
             {usersError}
           </div>
         )}
 
-        <div className="overflow-x-auto rounded-md border bg-white">
+        <div className="overflow-x-auto rounded-md border bg-card">
           <table className="w-full text-sm">
-            <thead className="bg-gray-50 text-left text-gray-600">
+            <thead className="bg-muted/50 text-left text-muted-foreground">
               <tr>
                 <th className="px-4 py-3 font-medium">Email</th>
                 <th className="px-4 py-3 font-medium">Pseudo / Nom</th>
@@ -187,28 +187,28 @@ export default function AdminUsersPage() {
                 <th className="px-4 py-3 font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y">
               {usersLoading ? (
-                <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-500">Chargement...</td></tr>
+                <tr><td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">Chargement...</td></tr>
               ) : users.length === 0 ? (
-                <tr><td colSpan={4} className="px-4 py-8 text-center text-gray-500">Aucun utilisateur trouvé.</td></tr>
+                <tr><td colSpan={4} className="px-4 py-8 text-center text-muted-foreground">Aucun utilisateur trouvé.</td></tr>
               ) : (
                 users.map((u) => (
-                  <tr key={u.userId} className="hover:bg-gray-50">
+                  <tr key={u.userId} className="hover:bg-muted/50">
                     <td className="px-4 py-3">{u.email}</td>
-                    <td className="px-4 py-3 text-gray-600">{u.username ? `@${u.username}` : u.name || "—"}</td>
+                    <td className="px-4 py-3 text-muted-foreground">{u.username ? `@${u.username}` : u.name || "—"}</td>
                     <td className="px-4 py-3">
                       {u.isSuperAdmin ? (
-                        <span className="inline-flex rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700">Super-admin</span>
+                        <span className="inline-flex rounded-full bg-purple-100 px-2 py-0.5 text-xs font-medium text-purple-700 dark:bg-purple-950 dark:text-purple-300">Super-admin</span>
                       ) : u.isAdmin ? (
-                        <span className="inline-flex rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">Admin</span>
+                        <span className="inline-flex rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">Admin</span>
                       ) : (
-                        <span className="text-gray-400">Utilisateur</span>
+                        <span className="text-muted-foreground">Utilisateur</span>
                       )}
                     </td>
                     <td className="px-4 py-3">
                       {u.isSuperAdmin ? (
-                        <span className="text-xs text-gray-400">—</span>
+                        <span className="text-xs text-muted-foreground">—</span>
                       ) : (
                         <label className="inline-flex cursor-pointer items-center gap-2">
                           <input
@@ -216,9 +216,9 @@ export default function AdminUsersPage() {
                             checked={u.isAdmin}
                             disabled={savingEmail === u.email}
                             onChange={(e) => toggleAdmin(u, e.target.checked)}
-                            className="rounded border-gray-300"
+                            className="rounded border-input"
                           />
-                          <span className="text-xs text-gray-600">{savingEmail === u.email ? "..." : "Accès admin"}</span>
+                          <span className="text-xs text-muted-foreground">{savingEmail === u.email ? "..." : "Accès admin"}</span>
                         </label>
                       )}
                     </td>

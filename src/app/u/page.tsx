@@ -67,7 +67,7 @@ export default function ProfilesListPage() {
                 height={100}
                 className="mx-auto mb-4 h-24 w-24 rounded-full object-cover"
               />
-              <h2 className="text-xl font-semibold text-slate-900">
+              <h2 className="text-xl font-semibold text-foreground">
                 {truncateText(profile?.name, 20)}
               </h2>
               <p className="mb-4 font-semibold text-muted-foreground">

@@ -55,7 +55,7 @@ export default function Features() {
           {features.map((feature) => (
             <div
               key={feature.title}
-              className="block rounded-xl border border-gray-800 p-8 shadow-xl transition"
+              className="block rounded-xl border bg-card p-8 shadow-sm transition hover:shadow-md"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

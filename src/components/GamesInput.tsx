@@ -149,7 +149,7 @@ export default forwardRef<HTMLInputElement, GamesInputProps>(function GamesInput
         {selectedGames.map((game) => (
           <div
             key={game}
-            className="flex items-center gap-1 rounded bg-gray-200 p-1"
+            className="flex items-center gap-1 rounded bg-muted p-1 text-muted-foreground"
           >
             <span>{game}</span>
             <button type="button" onClick={() => removeGame(game)}>

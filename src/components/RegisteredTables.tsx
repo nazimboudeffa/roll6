@@ -51,12 +51,12 @@ export default function RegisteredTables() {
   }
 
   if (error) {
-    return <div className="p-4 text-center text-red-500">Erreur : {error}</div>;
+    return <div className="p-4 text-center text-destructive">Erreur : {error}</div>;
   }
 
   if (tables.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 p-6 text-center text-gray-500">
+      <div className="flex flex-col items-center gap-4 p-6 text-center text-muted-foreground">
         <p>Vous n&apos;êtes inscrit à aucune table pour le moment.</p>
         <Link href="/tables" className={buttonVariants({ variant: "default" })}>
           Découvrir les tables
@@ -71,11 +71,11 @@ export default function RegisteredTables() {
         {tables.map((table) => (
           <li
             key={table._id}
-            className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg"
+            className="rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-lg"
           >
             <Link
               href={`/tables/${table.slug}`}
-              className="text-lg font-semibold text-gray-800 hover:underline"
+              className="text-lg font-semibold text-foreground hover:underline"
             >
               {truncateText(table.title, 60)}
             </Link>

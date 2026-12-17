@@ -6,7 +6,7 @@ export default function VerifyRequest() {
         <p className="page-description">
           Un message vous a été envoyé avec le lien de connexion.
         </p>
-        <p className="font-semibold text-blue-600">
+        <p className="font-semibold text-blue-600 dark:text-blue-400">
           Pensez à vérifier votre{" "}
           <span className="underline">dossier spam</span> si vous ne voyez pas
           l&apos;e-mail dans votre boîte de réception !

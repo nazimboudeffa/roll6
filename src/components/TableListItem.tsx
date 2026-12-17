@@ -30,12 +30,12 @@ export default function TableListItem({ table }: Readonly<TableListItemProps>) {
         : "Brouillon";
 
   const statusClasses = isFull
-    ? "bg-amber-100 text-amber-700"
+    ? "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300"
     : table.status === "open"
-      ? "bg-green-100 text-green-700"
+      ? "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
       : table.status === "closed"
-        ? "bg-gray-100 text-gray-600"
-        : "bg-yellow-100 text-yellow-700";
+        ? "bg-muted text-muted-foreground"
+        : "bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300";
 
   return (
     <article
@@ -45,7 +45,7 @@ export default function TableListItem({ table }: Readonly<TableListItemProps>) {
       <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
               {String(table.category) === "JDR" ? "Jeu de rôle" : table.category}
             </span>
             <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">

@@ -309,7 +309,7 @@ export default function TableForm({
                     type="checkbox"
                     checked={Boolean(field.value)}
                     onChange={(event) => field.onChange(event.target.checked)}
-                    className="h-4 w-4 rounded border-gray-300"
+                    className="h-4 w-4 rounded border-input"
                   />
                 </FormControl>
                 <FormLabel className="!mt-0">Partie en ligne <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>
@@ -329,7 +329,7 @@ export default function TableForm({
                       type="checkbox"
                       checked={Boolean(field.value)}
                       onChange={(event) => field.onChange(event.target.checked)}
-                      className="h-4 w-4 rounded border-gray-300"
+                      className="h-4 w-4 rounded border-input"
                     />
                   </FormControl>
                   <FormLabel className="!mt-0">Table privée <span className="font-normal text-muted-foreground">(optionnel)</span></FormLabel>

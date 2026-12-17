@@ -82,7 +82,7 @@ export default function MyTables() {
 
   if (error) {
     return (
-      <div className="p-4 text-center text-red-500">
+      <div className="p-4 text-center text-destructive">
         Erreur : {error}
       </div>
     );
@@ -90,7 +90,7 @@ export default function MyTables() {
 
   if (tables.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-4 p-6 text-center text-gray-500">
+      <div className="flex flex-col items-center gap-4 p-6 text-center text-muted-foreground">
         <p>Vous n&apos;avez pas encore créé de table.</p>
         <Link href="/tables/new" className={buttonVariants({ variant: "default" })}>
           Proposer ma première table
@@ -102,10 +102,10 @@ export default function MyTables() {
   const getStatusClasses = (table: DashboardTable) => {
     const isFull = table.playersCount >= table.maxPlayers;
 
-    if (isFull) return "bg-amber-100 text-amber-700";
-    if (table.status === "open") return "bg-green-100 text-green-700";
-    if (table.status === "closed") return "bg-gray-100 text-gray-600";
-    return "bg-yellow-100 text-yellow-700";
+    if (isFull) return "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300";
+    if (table.status === "open") return "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300";
+    if (table.status === "closed") return "bg-muted text-muted-foreground";
+    return "bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300";
   };
 
   return (
@@ -124,7 +124,7 @@ export default function MyTables() {
           return (
             <li
               key={table._id}
-              className="relative flex flex-col gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-lg"
+              className="relative flex flex-col gap-3 rounded-lg border bg-card p-4 shadow-sm transition-shadow hover:shadow-lg"
             >
               <div className="absolute right-4 top-4 flex flex-col items-end gap-2">
                 <span
@@ -133,7 +133,7 @@ export default function MyTables() {
                   {statusLabel}
                 </span>
                 {table.isPrivate && (
-                  <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">
                     Privée
                   </span>
                 )}
@@ -142,7 +142,7 @@ export default function MyTables() {
               <div className="min-w-0 pr-24">
                 <Link
                   href={`/dashboard/tables/${table.slug}`}
-                  className="text-lg font-semibold text-gray-800 hover:underline"
+                  className="text-lg font-semibold text-foreground hover:underline"
                 >
                   {truncateText(table.title, 60)}
                 </Link>

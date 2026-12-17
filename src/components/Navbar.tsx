@@ -79,7 +79,7 @@ export default function Navbar() {
       <Link
         key={link.href}
         href={link.href}
-        className="flex items-center rounded-md px-3 py-2 text-gray-700 transition-colors hover:bg-gray-100 hover:text-black"
+        className="flex items-center rounded-md px-3 py-2 text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
         onClick={onClick}
       >
         {link.label}
@@ -89,15 +89,15 @@ export default function Navbar() {
   const Brand = (
     <Link href="/">
       <h1 className="flex items-center text-2xl font-bold">
-        <span className="text-blue-300">Roll</span>
-        <span className="text-blue-600">6</span>
+        <span className="text-blue-400 dark:text-blue-300">Roll</span>
+        <span className="text-blue-600 dark:text-blue-400">6</span>
       </h1>
     </Link>
   );
 
   if (!session) {
     return (
-      <header className="bg-white shadow-sm">
+      <header className="border-b bg-background text-foreground shadow-sm">
         <nav className="m-auto flex max-w-5xl items-center justify-between px-3 py-5">
           {Brand}
           <div className="flex items-center space-x-4">
@@ -116,7 +116,7 @@ export default function Navbar() {
   }
 
   return (
-    <header className="bg-white shadow-sm">
+    <header className="border-b bg-background text-foreground shadow-sm">
       <nav className="m-auto flex max-w-5xl items-center justify-between px-3 py-5">
         {Brand}
         <div className="flex items-center space-x-4">
@@ -125,7 +125,7 @@ export default function Navbar() {
           </div>
 
           <button
-            className="flex items-center rounded border border-gray-300 px-2 py-1 text-gray-700 hover:bg-gray-100 md:hidden"
+            className="flex items-center rounded border border-input px-2 py-1 text-muted-foreground hover:bg-accent hover:text-accent-foreground md:hidden"
             onClick={() => setMobileMenuOpen((open) => !open)}
             aria-label="Ouvrir le menu"
           >
@@ -200,7 +200,7 @@ export default function Navbar() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="border-t border-gray-200 bg-white shadow-sm md:hidden">
+        <div className="border-t bg-background shadow-sm md:hidden">
           <div className="flex flex-col space-y-2 px-4 py-2">
             {renderNavLinks(authenticatedNavLinks, () =>
               setMobileMenuOpen(false),

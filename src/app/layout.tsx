@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
 import { AuthProvider } from "@/components/providers";
@@ -53,33 +54,35 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="fr" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AuthProvider>
-          <Navbar />
-          <Suspense fallback={<div>Chargement...</div>}>{children}</Suspense>
-          <Footer />
-        </AuthProvider>
-        <Toaster
-          position="top-right"
-          richColors
-          closeButton
-          duration={5000}
-          toastOptions={{
-            className:
-              "bg-white text-gray-900 dark:bg-gray-800 dark:text-gray-100",
-            style: {
-              fontFamily: "var(--font-geist-sans)",
-            },
-          }}
-        />
-        <Script
-          defer
-          data-domain="roll6.net"
-          src="https://plausible.codewithadu.de/js/script.js"
-        />
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+          <AuthProvider>
+            <Navbar />
+            <Suspense fallback={<div>Chargement...</div>}>{children}</Suspense>
+            <Footer />
+          </AuthProvider>
+          <Toaster
+            position="top-right"
+            richColors
+            closeButton
+            duration={5000}
+            toastOptions={{
+              className:
+                "bg-background text-foreground dark:bg-card dark:text-card-foreground",
+              style: {
+                fontFamily: "var(--font-geist-sans)",
+              },
+            }}
+          />
+          <Script
+            defer
+            data-domain="roll6.net"
+            src="https://plausible.codewithadu.de/js/script.js"
+          />
+        </ThemeProvider>
       </body>
     </html>
   );

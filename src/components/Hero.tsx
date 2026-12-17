@@ -7,14 +7,14 @@ function Hero() {
     <section className="relative isolate px-6 pt-8 lg:px-8">
       <div className="mx-auto max-w-2xl py-20 sm:py-32 lg:py-40">
         <div className="text-center">
-          <h1 className="text-balance text-xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
+          <h1 className="text-balance text-xl font-semibold tracking-tight text-foreground sm:text-3xl">
             Trouvez votre prochaine{" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-600">
               table de jeu
             </span>{" "}
             de rôle ou de société
           </h1>
-          <p className="mt-8 text-pretty text-lg font-medium text-gray-700 sm:text-xl/8">
+          <p className="mt-8 text-pretty text-lg font-medium text-muted-foreground sm:text-xl/8">
             Roll6 met en relation les meneurs de jeu et les joueurs. Que
             vous soyez MJ confirmé ou simple curieux, proposez une partie,
             choisissez un jeu et une date, et laissez les autres réserver leur

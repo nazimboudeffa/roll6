@@ -67,7 +67,7 @@ export default function AdminPage() {
           Statistiques du site
         </h2>
         {statsError ? (
-          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700">
+          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-4 text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200">
             {statsError}
           </p>
         ) : (

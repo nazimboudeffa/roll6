@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function Footer() {
   return (
@@ -13,13 +14,14 @@ export default function Footer() {
               À propos
             </Link>
           </div>
-          <div className="flex flex-wrap gap-5 text-sm text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-5 text-sm text-muted-foreground">
             <Link href="/tos" className="hover:underline">
               Conditions d&apos;utilisation
             </Link>
             <Link href="/privacy-policy" className="hover:underline">
               Confidentialité
             </Link>
+            <ThemeToggle />
           </div>
         </div>
         <div className="text-center text-sm text-muted-foreground">

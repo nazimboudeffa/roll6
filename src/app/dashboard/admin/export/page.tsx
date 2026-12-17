@@ -87,11 +87,11 @@ function formatDate(value?: string | null) {
 function StatusBadge({ status }: { status: string }) {
   const label = tableStatusLabels[status as keyof typeof tableStatusLabels] || status;
   const styles: Record<string, string> = {
-    open: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    closed: "bg-gray-100 text-gray-700 border-gray-200",
-    draft: "bg-amber-50 text-amber-700 border-amber-200",
+    open: "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300",
+    closed: "border-border bg-muted text-muted-foreground",
+    draft: "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300",
   };
-  const cls = styles[status] || "bg-gray-100 text-gray-700 border-gray-200";
+  const cls = styles[status] || "border-border bg-muted text-muted-foreground";
   return (
     <span className={cn("inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border", cls)}>
       {label}
@@ -378,7 +378,7 @@ export default function AdminTablesPage() {
             </div>
           </div>
 
-          {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
+          {error && <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-200">{error}</div>}
 
           <div className="overflow-hidden rounded-xl border bg-background">
             <div className="overflow-x-auto">
