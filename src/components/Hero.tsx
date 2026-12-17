@@ -12,7 +12,7 @@ function Hero() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-blue-600">
               table de jeu
             </span>{" "}
-            de rôle ou de société
+            de rôle et bien plus
           </h1>
           <p className="mt-8 text-pretty text-lg font-medium text-muted-foreground sm:text-xl/8">
             Roll6 met en relation les meneurs de jeu et les joueurs. Que
