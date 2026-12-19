@@ -43,6 +43,24 @@ function Dashboard() {
         <h1 className="page-title">Tableau de bord</h1>
       </header>
 
+      {isSuperAdmin && (
+        <section className="page-card mb-8">
+          <h2 className="mb-3 text-2xl font-semibold">Super Administration</h2>
+          <p className="mb-5 text-muted-foreground">
+            Gérez les aspects super secrets de la plateforme.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              onClick={() => router.push("/dashboard/super-admin")}
+              className="px-6 py-3 text-base"
+              variant="outline"
+            >
+              Dashboard super admin
+            </Button>
+          </div>
+        </section>
+      )}
+
       {isAdmin && (
         <section className="page-card mb-8">
           <h2 className="mb-3 text-2xl font-semibold">Administration</h2>
