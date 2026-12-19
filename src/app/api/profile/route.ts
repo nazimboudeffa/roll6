@@ -1,8 +1,9 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/config-db";
 import Profile from "@/lib/models/Profile";
 import { auth } from "@/lib/auth";
 import { ObjectId } from "mongodb";
+import { pickEditableProfileFields } from "@/lib/profile-update";
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,8 +21,10 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    // Prevent privilege escalation via profile update
-    const { isAdmin: _isAdmin, userId: _userId, _id: _id, ...safeBody } = body ?? {};
+    // Liste blanche : seuls les champs éditables du profil sont pris en
+    // compte, ce qui bloque toute escalade de privilège (isAdmin,
+    // opérateurs MongoDB…).
+    const safeBody = pickEditableProfileFields(body);
 
     await connectDB();
 
@@ -29,7 +32,7 @@ export async function POST(request: NextRequest) {
 
     const profile = await Profile.findOneAndUpdate(
       { userId },
-      { ...safeBody, userId },
+      { $set: { ...safeBody, userId } },
       { new: true, upsert: true, setDefaultsOnInsert: true },
     );
 
